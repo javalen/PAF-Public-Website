@@ -1,4 +1,4 @@
-import axios from "axios";
+import {sendCommunication} from './communications.js';
 //const mailHost = import.meta.env.VITE_PUBLIC_EMAIL_SVR;
 const useEmail = () => {
   const sendWelcomeEmail = (
@@ -10,8 +10,7 @@ const useEmail = () => {
     host,
     controlPanelHost,
   ) => {
-    axios
-      .post(mailHost + "/send-welcome-email", {
+    return sendCommunication(mailHost, '/send-welcome-email', {
         client: client,
         to: emailTo,
         subject: subject,
@@ -26,7 +25,8 @@ const useEmail = () => {
         // );
       })
       .catch((error) => {
-        alert("Error sending email");
+        alert(error.message || 'Email delivery could not be confirmed. Please contact support before sending again.');
+        return {ok:false,deliveryFailed:true};
         //console.error(error);
       });
   };
@@ -47,8 +47,7 @@ const useEmail = () => {
       mailHost + "/send-new-user-email"
     );
 
-    axios
-      .post(mailHost + "/send-new-user-email", {
+    return sendCommunication(mailHost, '/send-new-user-email', {
         to: emailTo,
         facility: facility,
         name: name,
@@ -56,15 +55,15 @@ const useEmail = () => {
         role: role,
         addedBy: addedBy,
         newUserId: newUserId,
-      })
+      }, newUserId ? 'new-user:'+newUserId : undefined)
       .then((response) => {
         alert(
           `An email has been sent to ${name} informing them of their new role.`
         );
       })
       .catch((error) => {
-        alert("Error sending email");
-        console.error(error);
+        alert(error.message || 'Email delivery could not be confirmed. Please contact support before sending again.');
+        return {ok:false,deliveryFailed:true};
       });
   };
   return { sendWelcomeEmail, sendNewPersonelEmail };
