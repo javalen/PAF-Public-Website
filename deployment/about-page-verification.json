@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-28T20:17:20.183Z",
+  "deployedCommit": "46a2119",
+  "results": [
+    {
+      "path": "/about",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/about",
+      "initialContent": true,
+      "aboutPageSchema": true,
+      "conversionLinks": true
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/about",
+      "initialContent": true,
+      "aboutPageSchema": true,
+      "conversionLinks": true
+    }
+  ],
+  "sitemapUrls": 21,
+  "discoveryLinks": true,
+  "nestedUnknownStatus": 404
+}
