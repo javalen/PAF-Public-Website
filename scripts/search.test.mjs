@@ -61,7 +61,7 @@ test('acquisition persists into confirmed conversions without contact data; Bing
     window.location.pathname = '/pilot';
     document.referrer = 'https://www.predictaf.com/';
     trackConfirmedConversion('pilot_interest');
-    assert.deepEqual(events[1], ['event', 'generate_lead', { landing_path: '/resources/building-asset-inventory', referral_source: 'ChatGPT', lead_type: 'pilot_interest', conversion_path: '/pilot' }]);
+    assert.deepEqual(events[1], ['event', 'generate_lead', { landing_path: '/resources/building-asset-inventory', referral_source: 'ChatGPT', acquisition_channel: 'AI referral', ai_source: 'ChatGPT', lead_type: 'pilot_interest', conversion_path: '/pilot' }]);
     trackConfirmedConversion('trial_registration');
     assert.equal(events[2][1], 'sign_up');
     trackConfirmedConversion('calendar_click');
@@ -78,6 +78,47 @@ test('acquisition persists into confirmed conversions without contact data; Bing
     window.sessionStorage.setItem = () => { throw new Error('blocked'); };
     window.gtag = () => { throw new Error('blocked'); };
     assert.doesNotThrow(() => trackConfirmedConversion('demo_request'));
+  } finally {
+    delete globalThis.window;
+    delete globalThis.document;
+  }
+});
+
+test('all four conversions preserve organic and AI attribution; paid and campaign traffic stays separate', () => {
+  const events = [];
+  const storage = new Map();
+  globalThis.window = { location: { pathname: '/resources', search: '' }, sessionStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) }, gtag: (...args) => events.push(args) };
+  globalThis.document = { referrer: '' };
+  try {
+    for (const [referrer, search, source, channel] of [
+      ['https://www.google.com/search?q=private', '', 'Google', 'Organic search'],
+      ['https://www.bing.com/search?q=private', '', 'Bing', 'Organic search'],
+      ['https://chatgpt.com/', '', 'ChatGPT', 'AI referral'],
+      ['', '?utm_source=chatgpt.com', 'ChatGPT', 'AI referral'],
+      ['', '?utm_source=perplexity&utm_medium=referral', 'Perplexity', 'AI referral'],
+      ['https://www.google.com/', '?gclid=private', 'Google', 'Paid'],
+      ['', '?utm_source=bing&utm_medium=cpc', 'Bing', 'Paid'],
+      ['https://www.google.com/', '?utm_source=google&utm_medium=email', 'Google', 'Other campaign'],
+      ['', '?utm_source=private-person@example.com&utm_medium=email', 'Other referral', 'Other campaign'],
+    ]) {
+      storage.clear(); events.length = 0;
+      window.location = { pathname: '/resources', search };
+      document.referrer = referrer;
+      const acquisition = getAcquisition();
+      assert.equal(acquisition.referral_source, source);
+      assert.equal(acquisition.acquisition_channel, channel);
+      window.location = { pathname: '/register', search: '?email=private-person@example.com' };
+      document.referrer = 'https://www.predictaf.com/resources';
+      for (const type of ['demo_request', 'pilot_interest', 'pricing_request', 'trial_registration']) trackConfirmedConversion(type);
+      assert.equal(events.length, 4);
+      for (const [index, event] of events.entries()) {
+        assert.equal(event[1], index === 3 ? 'sign_up' : 'generate_lead');
+        assert.equal(event[2].acquisition_channel, channel);
+        assert.equal(event[2].landing_path, '/resources');
+        assert.equal(event[2].conversion_path, '/register');
+        assert.ok(!JSON.stringify(event).includes('private'));
+      }
+    }
   } finally {
     delete globalThis.window;
     delete globalThis.document;
