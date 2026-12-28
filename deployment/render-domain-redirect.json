@@ -1,0 +1,12 @@
+{
+  "provider": "render",
+  "name": "pafpublic-domain-redirect",
+  "repository": "https://github.com/javalen/PAF-Public-Website",
+  "branch": "main",
+  "buildCommand": "node scripts/build-domain-redirect.mjs",
+  "staticPublishPath": "dist-redirect",
+  "customDomains": ["www.predictiveaf.com"],
+  "routes": [
+    {"type": "redirect", "source": "/*", "destination": "https://www.predictaf.com/*"}
+  ]
+}
