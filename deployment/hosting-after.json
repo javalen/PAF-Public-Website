@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-12-28T18:56:06.144299+00:00",
+  "productionCommit": "8e42890961a0974bb0aca4c1dac1cb72dbf5f751",
+  "mainSite": {
+    "name": "pafpublic",
+    "serviceId": "srv-cpvpo02ju9rs73aisfc0",
+    "deployId": "dep-dcpauap42hec73eep0j0",
+    "domainNames": [
+      "www.predictaf.com",
+      "predictaf.com"
+    ],
+    "buildCommand": "npm install; npm run build",
+    "publishDirectory": "dist",
+    "routeCount": 52,
+    "routesFile": "render-hosting.json"
+  },
+  "redirectSite": {
+    "name": "pafpublic-domain-redirect",
+    "serviceId": "srv-dcpaun3tqb8s73aabgvg",
+    "deployId": "dep-dcpaunbtqb8s73aabhp0",
+    "domainNames": [
+      "www.predictiveaf.com",
+      "predictiveaf.com"
+    ],
+    "buildCommand": "node scripts/build-domain-redirect.mjs",
+    "publishDirectory": "dist-redirect",
+    "routes": [
+      {
+        "type": "redirect",
+        "source": "/*",
+        "destination": "https://www.predictaf.com/*"
+      }
+    ]
+  },
+  "dnsChange": {
+    "zone": "predictiveaf.com",
+    "name": "www",
+    "type": "CNAME",
+    "before": "pafadminpanel.onrender.com.",
+    "after": "pafpublic-domain-redirect.onrender.com.",
+    "ttl": 7200,
+    "allOtherRecordsUnchanged": true,
+    "backup": "/home/predicti/.paf-deploy/backups/public-website-seo-20261228/dns-before.json"
+  },
+  "allFourDomainCertificates": "issued",
+  "acceptanceChecksPassed": 41
+}

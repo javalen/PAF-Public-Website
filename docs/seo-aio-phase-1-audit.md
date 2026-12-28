@@ -2,7 +2,7 @@
 
 Audit date: December 28, 2026. Repository: PAF-Public-Website.
 
-Hosting follow-up: deployment records identify a Render static site, not Nginx.
+Hosting rollout completed December 28, 2026: production uses a Render static site with exact page rules, true 404s, and a separate alternate-domain redirect site. All 41 production checks pass.
 See [the Render rollout configuration and access status](../deployment/README.md).
 The Nginx example below is a generic alternative, not this site's live configuration.
 

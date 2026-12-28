@@ -21,5 +21,29 @@
     "www.predictaf.com",
     "predictiveaf.com"
   ],
-  "source": "Render dashboard, December 28, 2026; domain details not yet inspected"
+  "source": "Render dashboard, December 28, 2026, before changes",
+  "domainBindings": [
+    {
+      "name": "predictaf.com",
+      "redirectTo": "www.predictaf.com",
+      "verified": true,
+      "certificate": "issued"
+    },
+    {
+      "name": "www.predictaf.com",
+      "verified": true,
+      "certificate": "issued"
+    },
+    {
+      "name": "predictiveaf.com",
+      "redirectTo": "www.predictiveaf.com",
+      "verified": true,
+      "certificate": "issued"
+    },
+    {
+      "name": "www.predictiveaf.com",
+      "verified": true,
+      "certificate": "issued"
+    }
+  ]
 }

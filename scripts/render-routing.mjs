@@ -30,7 +30,7 @@ export function createRenderHostingConfig() {
     serviceId: 'srv-cpvpo02ju9rs73aisfc0',
     repository: 'https://github.com/javalen/PAF-Public-Website',
     branch: 'main',
-    buildCommand: 'npm ci && npm run build',
+    buildCommand: 'npm install; npm run build',
     staticPublishPath: 'dist',
     canonicalOrigin: 'https://www.predictaf.com',
     // Desired host policy, not Render path-route syntax. Configure at an actual

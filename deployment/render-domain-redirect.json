@@ -5,8 +5,18 @@
   "branch": "main",
   "buildCommand": "node scripts/build-domain-redirect.mjs",
   "staticPublishPath": "dist-redirect",
-  "customDomains": ["www.predictiveaf.com"],
+  "customDomains": [
+    "www.predictiveaf.com"
+  ],
   "routes": [
-    {"type": "redirect", "source": "/*", "destination": "https://www.predictaf.com/*"}
-  ]
+    {
+      "type": "redirect",
+      "source": "/*",
+      "destination": "https://www.predictaf.com/*"
+    }
+  ],
+  "serviceId": "srv-dcpaun3tqb8s73aabgvg",
+  "environment": {
+    "SKIP_INSTALL_DEPS": "true"
+  }
 }

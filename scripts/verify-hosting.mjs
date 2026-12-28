@@ -51,7 +51,11 @@ for (const host of ['predictaf.com', 'predictiveaf.com', 'www.predictiveaf.com']
         assert.ok([301, 308].includes(response.status), 'expected a permanent redirect, got ' + response.status);
         const next = new URL(response.headers.get('location'), url);
         await response.body?.cancel();
-        assert.equal(next.pathname + next.search, suffix, 'redirect must retain path and query');
+        const expected = new URL(suffix, origin);
+        assert.equal(next.pathname, expected.pathname, 'redirect must retain path');
+        // Render sorts query keys. Parameter values and multiplicity must survive,
+        // while a harmless change in ordering is acceptable.
+        assert.deepEqual([...next.searchParams].sort(), [...expected.searchParams].sort(), 'redirect must retain query values');
         if (next.origin === origin) return;
         assert.ok(['predictaf.com', 'predictiveaf.com', 'www.predictiveaf.com'].includes(next.hostname), 'unexpected redirect host');
         url = next.href;

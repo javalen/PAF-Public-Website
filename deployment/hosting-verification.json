@@ -1,0 +1,239 @@
+{
+  "verifiedAt": "2026-12-28T18:56:06.144299+00:00",
+  "canonicalOrigin": "https://www.predictaf.com",
+  "acceptanceChecks": [
+    {
+      "check": "public page /",
+      "passed": true
+    },
+    {
+      "check": "public page /pilot",
+      "passed": true
+    },
+    {
+      "check": "public page /explore-demo",
+      "passed": true
+    },
+    {
+      "check": "public page /resources",
+      "passed": true
+    },
+    {
+      "check": "public page /support",
+      "passed": true
+    },
+    {
+      "check": "public page /quickstart",
+      "passed": true
+    },
+    {
+      "check": "public page /privacy",
+      "passed": true
+    },
+    {
+      "check": "public page /careers",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/preventive-maintenance-guide",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/apartment-building-maintenance-checklist",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/cmms-for-property-managers",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/hvac-maintenance-schedule",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/building-asset-inventory",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/reactive-preventive-predictive-maintenance",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/capital-planning-guide",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/predictaf-vs-spreadsheets",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/predictaf-vs-property-management-software",
+      "passed": true
+    },
+    {
+      "check": "public page /resources/inspection-work-orders",
+      "passed": true
+    },
+    {
+      "check": "404 /missing-hosting-audit-page",
+      "passed": true
+    },
+    {
+      "check": "404 /resources/missing-hosting-audit-page",
+      "passed": true
+    },
+    {
+      "check": "404 /assets/missing-hosting-audit.js",
+      "passed": true
+    },
+    {
+      "check": "redirect http://predictaf.com",
+      "passed": true
+    },
+    {
+      "check": "redirect https://predictaf.com",
+      "passed": true
+    },
+    {
+      "check": "redirect http://predictiveaf.com",
+      "passed": true
+    },
+    {
+      "check": "redirect https://predictiveaf.com",
+      "passed": true
+    },
+    {
+      "check": "redirect http://www.predictiveaf.com",
+      "passed": true
+    },
+    {
+      "check": "redirect https://www.predictiveaf.com",
+      "passed": true
+    }
+  ],
+  "additionalChecks": [
+    {
+      "check": "root redirect http://predictaf.com",
+      "passed": true,
+      "chain": [
+        {
+          "status": 301,
+          "location": "https://predictaf.com/"
+        },
+        {
+          "status": 301,
+          "location": "https://www.predictaf.com/"
+        }
+      ]
+    },
+    {
+      "check": "root redirect https://predictaf.com",
+      "passed": true,
+      "chain": [
+        {
+          "status": 301,
+          "location": "https://www.predictaf.com/"
+        }
+      ]
+    },
+    {
+      "check": "root redirect http://predictiveaf.com",
+      "passed": true,
+      "chain": [
+        {
+          "status": 301,
+          "location": "https://predictiveaf.com/"
+        },
+        {
+          "status": 301,
+          "location": "https://www.predictiveaf.com/"
+        },
+        {
+          "status": 301,
+          "location": "https://www.predictaf.com/"
+        }
+      ]
+    },
+    {
+      "check": "root redirect https://predictiveaf.com",
+      "passed": true,
+      "chain": [
+        {
+          "status": 301,
+          "location": "https://www.predictiveaf.com/"
+        },
+        {
+          "status": 301,
+          "location": "https://www.predictaf.com/"
+        }
+      ]
+    },
+    {
+      "check": "root redirect http://www.predictiveaf.com",
+      "passed": true,
+      "chain": [
+        {
+          "status": 301,
+          "location": "https://www.predictiveaf.com/"
+        },
+        {
+          "status": 301,
+          "location": "https://www.predictaf.com/"
+        }
+      ]
+    },
+    {
+      "check": "root redirect https://www.predictiveaf.com",
+      "passed": true,
+      "chain": [
+        {
+          "status": 301,
+          "location": "https://www.predictaf.com/"
+        }
+      ]
+    },
+    {
+      "check": "page /pilot/",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "page /resources/",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "page /explore-demo/",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "page /register",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "page /login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "page /pricing/quote/hosting-audit-check",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "page /news-letter",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "404 body",
+      "status": 404,
+      "customPageVisible": true,
+      "noindex": true,
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}
