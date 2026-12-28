@@ -28,6 +28,12 @@ test('every sitemap page contains its own content, canonical, metadata and valid
     assert.ok(!html.includes('/src/'), path + ' no development assets');
   }
   const home = fs.readFileSync('dist/index.html', 'utf8');
+  // The static generation pass must retain ownership proofs in initial HTML.
+  const source = fs.readFileSync('index.html', 'utf8');
+  for (const name of ['google-site-verification', 'msvalidate.01']) {
+    const tag = source.match(new RegExp('<meta name="' + name.replace('.', '\\.') + '"[^>]+>'))?.[0];
+    assert.ok(tag && home.includes(tag), name + ' verification survives the build');
+  }
   for (const text of ['CMMS and Reserve Studies belong', 'System-level Reserve Study', 'Facility-level Reserve Study', 'Recommendations your team can review']) assert.ok(home.includes(text), text);
   for (const article of resources) {
     const html = fs.readFileSync(`dist/resources/${article.slug}/index.html`, 'utf8');
