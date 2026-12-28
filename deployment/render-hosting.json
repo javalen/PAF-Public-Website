@@ -1,0 +1,294 @@
+{
+  "provider": "render",
+  "serviceId": "srv-cpvpo02ju9rs73aisfc0",
+  "repository": "https://github.com/javalen/PAF-Public-Website",
+  "branch": "main",
+  "buildCommand": "npm ci && npm run build",
+  "staticPublishPath": "dist",
+  "canonicalOrigin": "https://www.predictaf.com",
+  "domainRedirects": [
+    {
+      "host": "predictaf.com",
+      "destinationOrigin": "https://www.predictaf.com",
+      "status": 301,
+      "preservePath": true,
+      "preserveQuery": true
+    },
+    {
+      "host": "predictiveaf.com",
+      "destinationOrigin": "https://www.predictaf.com",
+      "status": 301,
+      "preservePath": true,
+      "preserveQuery": true
+    },
+    {
+      "host": "www.predictiveaf.com",
+      "destinationOrigin": "https://www.predictaf.com",
+      "status": 301,
+      "preservePath": true,
+      "preserveQuery": true
+    }
+  ],
+  "routes": [
+    {
+      "type": "rewrite",
+      "source": "/pilot",
+      "destination": "/pilot/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/pilot/",
+      "destination": "/pilot/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/explore-demo",
+      "destination": "/explore-demo/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/explore-demo/",
+      "destination": "/explore-demo/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources",
+      "destination": "/resources/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/",
+      "destination": "/resources/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/support",
+      "destination": "/support/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/support/",
+      "destination": "/support/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/quickstart",
+      "destination": "/quickstart/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/quickstart/",
+      "destination": "/quickstart/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/privacy/",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/careers",
+      "destination": "/careers/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/careers/",
+      "destination": "/careers/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/preventive-maintenance-guide",
+      "destination": "/resources/preventive-maintenance-guide/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/preventive-maintenance-guide/",
+      "destination": "/resources/preventive-maintenance-guide/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/apartment-building-maintenance-checklist",
+      "destination": "/resources/apartment-building-maintenance-checklist/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/apartment-building-maintenance-checklist/",
+      "destination": "/resources/apartment-building-maintenance-checklist/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/cmms-for-property-managers",
+      "destination": "/resources/cmms-for-property-managers/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/cmms-for-property-managers/",
+      "destination": "/resources/cmms-for-property-managers/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/hvac-maintenance-schedule",
+      "destination": "/resources/hvac-maintenance-schedule/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/hvac-maintenance-schedule/",
+      "destination": "/resources/hvac-maintenance-schedule/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/building-asset-inventory",
+      "destination": "/resources/building-asset-inventory/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/building-asset-inventory/",
+      "destination": "/resources/building-asset-inventory/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/reactive-preventive-predictive-maintenance",
+      "destination": "/resources/reactive-preventive-predictive-maintenance/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/reactive-preventive-predictive-maintenance/",
+      "destination": "/resources/reactive-preventive-predictive-maintenance/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/capital-planning-guide",
+      "destination": "/resources/capital-planning-guide/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/capital-planning-guide/",
+      "destination": "/resources/capital-planning-guide/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/predictaf-vs-spreadsheets",
+      "destination": "/resources/predictaf-vs-spreadsheets/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/predictaf-vs-spreadsheets/",
+      "destination": "/resources/predictaf-vs-spreadsheets/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/predictaf-vs-property-management-software",
+      "destination": "/resources/predictaf-vs-property-management-software/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/predictaf-vs-property-management-software/",
+      "destination": "/resources/predictaf-vs-property-management-software/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/inspection-work-orders",
+      "destination": "/resources/inspection-work-orders/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/resources/inspection-work-orders/",
+      "destination": "/resources/inspection-work-orders/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/login",
+      "destination": "/login/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/login/",
+      "destination": "/login/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/register",
+      "destination": "/register/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/register/",
+      "destination": "/register/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/pages/logos",
+      "destination": "/pages/logos/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/pages/logos/",
+      "destination": "/pages/logos/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/pricing/quote/:id",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/pricing/quote/:id/",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/news-letter",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/news-letter/",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/news-letter/view/:slug",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/news-letter/view/:slug/",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/social",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/social/",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/social/:source",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/social/:source/",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/linkedin",
+      "destination": "/spa.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/linkedin/",
+      "destination": "/spa.html"
+    }
+  ]
+}

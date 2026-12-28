@@ -1,3 +1,4 @@
+import { trackConfirmedConversion } from "../lib/aiReferrals.js";
 import { useState } from "react";
 import {
   ArrowLeft,
@@ -52,6 +53,7 @@ export default function ExploreDemo() {
 
     try {
       await captureDemoLead(formData);
+      trackConfirmedConversion("demo_request");
       setStep("mobile");
       setIsSubmitting(false);
     } catch (error) {

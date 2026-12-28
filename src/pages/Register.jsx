@@ -1,3 +1,4 @@
+import { trackConfirmedConversion } from "../lib/aiReferrals.js";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import GooglePlacesAutocomplete from "react-google-places-autocomplete";
@@ -575,6 +576,7 @@ export default function Register() {
         email: snapshot.email,
         clientName: snapshot.compName,
       });
+      trackConfirmedConversion("trial_registration");
       setSuccess(true);
     } catch (err) {
       console.error("Registration failed:", err);

@@ -1,0 +1,33 @@
+import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom/server';
+import { Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Resources from './pages/Resources';
+import Pilot from './pages/Pilot';
+import ExploreDemo from './pages/ExploreDemo';
+import Support from './pages/Support';
+import Privacy from './pages/Privacy';
+import Careers from './pages/Careers';
+import QuickStart from './pages/QuickStart';
+import { PricingWizardProvider } from './components/pricing-wizard/PricingWizardContext';
+
+// Render the same public components as the browser without running browser effects.
+export function render(path) {
+  return renderToString(
+    <StaticRouter location={path}>
+      <PricingWizardProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/resources/:slug" element={<Resources />} />
+          <Route path="/pilot" element={<Pilot />} />
+          <Route path="/explore-demo" element={<ExploreDemo />} />
+          <Route path="/support" element={<Support />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/quickstart" element={<QuickStart />} />
+        </Routes>
+      </PricingWizardProvider>
+    </StaticRouter>
+  );
+}

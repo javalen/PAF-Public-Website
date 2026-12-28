@@ -35,7 +35,6 @@ import appStoreBadge from "../assets/appStore.svg";
 import googlePlayBadge from "../assets/googlePlay.svg";
 import "./Home.css";
 import "./Resources.css";
-import SearchMetadata from "../components/SearchMetadata";
 import { homeFaqs } from "../data/resources.js";
 
 const DEMO_URL = "https://calendar.app.google/p3Bi6LnTTzgfpo8M7";
@@ -483,7 +482,7 @@ function ReserveLevels() {
 function StoryImage() {
   return (
     <section className="reserve-story-image">
-      <img src={STORY_IMAGE} alt="A property manager and building engineer reviewing rooftop HVAC equipment at a multifamily community" />
+      <img loading="lazy" decoding="async" src={STORY_IMAGE} alt="A property manager and building engineer reviewing rooftop HVAC equipment at a multifamily community" />
       <div className="reserve-story-overlay" />
       <div className="reserve-container reserve-story-content">
         <span className="reserve-kicker">A living capital plan</span>
@@ -762,7 +761,6 @@ function SiteFooter() {
 export default function Home() {
   return (
     <div className="reserve-site">
-      <SearchMetadata />
       <SiteHeader />
       <main>
         <div className="reserve-pilot-notice">

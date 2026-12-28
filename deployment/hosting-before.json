@@ -1,0 +1,25 @@
+{
+  "serviceId": "srv-cpvpo02ju9rs73aisfc0",
+  "name": "pafpublic",
+  "sourceRepository": "https://github.com/javalen/PAF-Public-Website",
+  "branch": "main",
+  "previousCommit": "8fcfb433826fe2ba3417bd9b4cf46247818276d7",
+  "previousDeployId": "dep-dc8r4qm0tbcc73ecngq0",
+  "buildCommand": "npm install; npm run build",
+  "publishDirectory": "dist",
+  "autoDeploy": "On Commit",
+  "routes": [
+    {
+      "source": "/*",
+      "destination": "/index.html",
+      "type": "rewrite"
+    }
+  ],
+  "observedDomainNames": [
+    "www.predictiveaf.com",
+    "predictaf.com",
+    "www.predictaf.com",
+    "predictiveaf.com"
+  ],
+  "source": "Render dashboard, December 28, 2026; domain details not yet inspected"
+}

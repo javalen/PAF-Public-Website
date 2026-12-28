@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { getSearchMetadata, indexablePaths } from '../src/lib/searchMetadata.js';
+import { resources } from '../src/data/resources.js';
+import { getAcquisition, trackAiReferral, trackConfirmedConversion } from '../src/lib/aiReferrals.js';
+
+test('every sitemap page contains its own content, canonical, metadata and valid JSON-LD without JavaScript', () => {
+  const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+  const titles = new Set();
+  for (const path of indexablePaths) {
+    const html = fs.readFileSync('dist' + (path === '/' ? '' : path) + '/index.html', 'utf8');
+    const page = getSearchMetadata(path);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, path + ' primary heading');
+    assert.equal((html.match(/rel="canonical"/g) || []).length, 1, path);
+    assert.ok(html.includes(`href="${page.url}"`), path + ' canonical');
+    assert.ok(sitemap.includes('<loc>' + page.url + '</loc>'), path + ' sitemap');
+    assert.ok(html.includes('max-image-preview:large'), path);
+    assert.ok(!html.includes('noindex'), path);
+    const title = html.match(/<title>(.*?)<\/title>/)[1];
+    assert.ok(!titles.has(title), path + ' unique title');
+    titles.add(title);
+    const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    assert.ok(schemas.some(schema => schema['@id'] === page.url + '#page'), path + ' page schema');
+    for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)) {
+      assert.ok(fs.existsSync('dist' + match[1]), path + ' asset ' + match[1]);
+    }
+    assert.ok(!html.includes('/src/'), path + ' no development assets');
+  }
+  const home = fs.readFileSync('dist/index.html', 'utf8');
+  for (const text of ['CMMS and Reserve Studies belong', 'System-level Reserve Study', 'Facility-level Reserve Study', 'Recommendations your team can review']) assert.ok(home.includes(text), text);
+  for (const article of resources) {
+    const html = fs.readFileSync(`dist/resources/${article.slug}/index.html`, 'utf8');
+    assert.ok(html.includes(article.sections[0][0]), article.slug + ' article body');
+  }
+});
+
+test('utility, unknown and dynamic routes are excluded from indexing; trailing slash metadata agrees', () => {
+  for (const path of ['/login', '/register', '/pages/logos', '/pricing/quote/private-id', '/news-letter/view/example', '/missing', '/resources/missing']) assert.equal(getSearchMetadata(path).noindex, true, path);
+  assert.deepEqual(getSearchMetadata('/pilot/'), getSearchMetadata('/pilot'));
+  for (const file of ['dist/spa.html', 'dist/404.html', 'dist/register/index.html', 'dist/login/index.html']) assert.ok(fs.readFileSync(file, 'utf8').includes('noindex, follow'), file);
+});
+
+test('acquisition persists into confirmed conversions without contact data; Bing is not labeled AI', () => {
+  const events = [];
+  const storage = new Map();
+  globalThis.window = { location: { pathname: '/resources/building-asset-inventory' }, sessionStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) }, gtag: (...args) => events.push(args) };
+  globalThis.document = { referrer: 'https://chatgpt.com/?private=query' };
+  try {
+    trackAiReferral();
+    assert.equal(events[0][1], 'ai_referral');
+    window.location.pathname = '/pilot';
+    document.referrer = 'https://www.predictaf.com/';
+    trackConfirmedConversion('pilot_interest');
+    assert.deepEqual(events[1], ['event', 'generate_lead', { landing_path: '/resources/building-asset-inventory', referral_source: 'ChatGPT', lead_type: 'pilot_interest', conversion_path: '/pilot' }]);
+    trackConfirmedConversion('trial_registration');
+    assert.equal(events[2][1], 'sign_up');
+    trackConfirmedConversion('calendar_click');
+    assert.equal(events.length, 3);
+    storage.clear(); events.length = 0;
+    document.referrer = 'https://www.bing.com/search?q=private';
+    trackAiReferral();
+    assert.equal(events.length, 0);
+    assert.equal(getAcquisition().referral_source, 'Bing');
+    storage.clear();
+    window.location.pathname = '/pricing/quote/private-id';
+    assert.equal(getAcquisition().landing_path, '/other');
+    window.sessionStorage.getItem = () => { throw new Error('blocked'); };
+    window.sessionStorage.setItem = () => { throw new Error('blocked'); };
+    window.gtag = () => { throw new Error('blocked'); };
+    assert.doesNotThrow(() => trackConfirmedConversion('demo_request'));
+  } finally {
+    delete globalThis.window;
+    delete globalThis.document;
+  }
+});

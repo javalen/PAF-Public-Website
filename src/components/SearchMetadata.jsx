@@ -1,34 +1,44 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SITE, resources, homeFaqs } from '../data/resources.js';
+import { SITE } from '../data/resources.js';
+import { getSearchMetadata } from '../lib/searchMetadata.js';
+
 export default function SearchMetadata() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const article = resources.find(item => pathname.replace(/\/$/, '') === '/resources/' + item.slug);
-    const isResources = pathname.replace(/\/$/, '') === '/resources';
-    const title = article ? article.title + ' | Predictaf' : isResources ? 'Property maintenance resources | Predictaf' : 'Predictaf | Preventive Maintenance & Reserve Intelligence';
-    const description = article?.answer || (isResources ? 'Practical guides to building assets, preventive maintenance, inspections, CMMS selection, and capital planning.' : 'Predictaf connects preventive maintenance, building assets, inspections, and work orders with system and facility Reserve Studies for property teams.');
-    document.title = title;
-    const url = SITE + pathname.replace(/\/$/, '') + (pathname === '/' ? '/' : '');
-    function meta(selector, attributes) {
-      let element = document.head.querySelector(selector);
-      if (!element) { element = document.createElement('meta'); document.head.appendChild(element); }
-      Object.entries(attributes).forEach(([key,value]) => element.setAttribute(key,value));
+    const page = getSearchMetadata(pathname);
+    document.title = page.title;
+    function meta(attribute, name, content) {
+      const elements = [...document.head.querySelectorAll(`meta[${attribute}="${name}"]`)];
+      const element = elements.shift() || document.createElement('meta');
+      elements.forEach(duplicate => duplicate.remove());
+      element.setAttribute(attribute, name);
+      element.content = content;
+      document.head.appendChild(element);
     }
-    meta('meta[name="description"]', {name:'description',content:description});
-    ['og','twitter'].forEach(prefix => {
-      meta('meta[property="'+prefix+':title"]', {property:prefix+':title',content:title});
-      meta('meta[property="'+prefix+':description"]', {property:prefix+':description',content:description});
-      meta('meta[property="'+prefix+':url"]', {property:prefix+':url',content:url});
-    });
+    meta('name', 'description', page.description);
+    meta('name', 'robots', page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+    // Convert the legacy Twitter property attributes to standard name attributes.
+    document.head.querySelectorAll('meta[property^="twitter:"]').forEach(item => item.remove());
+    for (const prefix of ['og', 'twitter']) {
+      const attribute = prefix === 'og' ? 'property' : 'name';
+      meta(attribute, prefix + ':title', page.title);
+      meta(attribute, prefix + ':description', page.description);
+      meta(attribute, prefix + ':url', page.url);
+    }
+    meta('name', 'twitter:card', 'summary_large_image');
+    meta('name', 'twitter:image', SITE + '/reserve-operations-story.jpg');
+    meta('property', 'og:type', page.ogType);
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
-    canonical.href = url;
-    document.getElementById('page-schema')?.remove();
-    const schema = document.createElement('script'); schema.id = 'page-schema'; schema.type = 'application/ld+json';
-    schema.textContent = JSON.stringify(article ? {'@context':'https://schema.org','@type':'Article',headline:article.title,description:article.answer,url,author:{'@type':'Organization',name:'Predictaf'},publisher:{'@id':SITE+'/#organization'}} : pathname === '/' ? {'@context':'https://schema.org','@type':'FAQPage',mainEntity:homeFaqs.map(faq=>({'@type':'Question',name:faq.question,acceptedAnswer:{'@type':'Answer',text:faq.answer}}))} : {'@context':'https://schema.org','@type':'CollectionPage',name:title,url});
-    document.head.appendChild(schema);
-    return () => schema.remove();
+    canonical.href = page.url;
+    for (const id of ['page-schema', 'breadcrumb-schema']) document.getElementById(id)?.remove();
+    for (const [id, data] of [['page-schema', page.noindex ? null : page.schema], ['breadcrumb-schema', page.breadcrumbs]]) {
+      if (!data) continue;
+      const script = document.createElement('script');
+      script.id = id; script.type = 'application/ld+json'; script.textContent = JSON.stringify(data);
+      document.head.appendChild(script);
+    }
   }, [pathname]);
   return null;
 }

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { trackConfirmedConversion } from "../lib/aiReferrals.js";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -18,11 +19,6 @@ import "./Pilot.css";
 const SCHEDULE_URL =
   import.meta.env.VITE_SCHEDULE_DEMO_URL ||
   "https://calendar.app.google/p3Bi6LnTTzgfpo8M7";
-
-const PILOT_TITLE = "Founding Community Pilot | Predictaf";
-const PILOT_DESCRIPTION = "Five HOA communities. A 90-day working partnership to bring assets, maintenance, documents, work requests, and reserve priorities into view with Predictaf.";
-const HOME_TITLE = "Predictaf | CMMS + System & Facility Reserve Studies";
-const HOME_DESCRIPTION = "Predictaf connects CMMS operations with system-level and facility-level Reserve Studies, helping property teams turn maintenance evidence into clearer capital plans.";
 
 const outcomes = [
   {
@@ -85,6 +81,7 @@ function PilotInterest() {
 
     try {
       await capturePilotLead(values);
+      trackConfirmedConversion("pilot_interest");
       setStatus("success");
     } catch (cause) {
       setError(cause?.message || "We couldn't save your request. Please try again.");
@@ -167,27 +164,6 @@ function PilotInterest() {
 }
 
 export default function Pilot() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    const description = document.querySelector('meta[name="description"]');
-    const previousDescription = description?.content;
-    document.title = PILOT_TITLE;
-    if (description) {
-      description.content = PILOT_DESCRIPTION;
-    }
-
-    return () => {
-      // A direct /pilot/ visit starts with pilot/index.html metadata. Restore
-      // the default site's metadata when navigating away in the SPA.
-      document.title = previousTitle === PILOT_TITLE ? HOME_TITLE : previousTitle;
-      if (description) {
-        description.content = previousDescription === PILOT_DESCRIPTION
-          ? HOME_DESCRIPTION
-          : previousDescription;
-      }
-    };
-  }, []);
-
   return (
     <div className="pilot-page">
       <header className="pilot-header">

@@ -1,60 +1,65 @@
-import { useState } from "react";
-import "./App.css";
+import { lazy, Suspense, useState } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import Home from "./pages/Home";
-import Resources from "./pages/Resources";
+import NotFound from "./pages/NotFound";
 import AuthContext from "./auth/context";
-import Register from "./pages/Register";
-import Login from "./pages/Login";
-import QuickStart from "./pages/QuickStart";
-import Support from "./pages/Support";
-import Privacy from "./pages/Privacy";
-import Careers from "./pages/Careers";
-import Logos from "./pages/Logos";
-import { PricingWizardProvider } from "./components/pricing-wizard/PricingWizardContext";
-import { PricingWizardModal } from "./components/pricing-wizard/PricingWizardModal";
+import SearchLayout from "./components/SearchLayout";
+import { PricingWizardProvider, usePricingWizard } from "./components/pricing-wizard/PricingWizardContext";
+import "./App.css";
 
-// NEW: Pricing Wizard routes (public)
-import PublicQuotePage from "./components/pricing-wizard/PublicQuotePage";
-import NewsletterViewer from "./pages/NewsletterViewer";
-import SocialRedirect from "./pages/SocialRedirect";
-import ExploreDemo from "./pages/ExploreDemo";
-import Pilot from "./pages/Pilot";
+const Resources = lazy(() => import("./pages/Resources"));
+const Register = lazy(() => import("./pages/Register"));
+const Login = lazy(() => import("./pages/Login"));
+const QuickStart = lazy(() => import("./pages/QuickStart"));
+const Support = lazy(() => import("./pages/Support"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Careers = lazy(() => import("./pages/Careers"));
+const Logos = lazy(() => import("./pages/Logos"));
+const PublicQuotePage = lazy(() => import("./components/pricing-wizard/PublicQuotePage"));
+const NewsletterViewer = lazy(() => import("./pages/NewsletterViewer"));
+const SocialRedirect = lazy(() => import("./pages/SocialRedirect"));
+const ExploreDemo = lazy(() => import("./pages/ExploreDemo"));
+const Pilot = lazy(() => import("./pages/Pilot"));
+const PricingWizardModal = lazy(() => import("./components/pricing-wizard/PricingWizardModal")
+  .then(module => ({ default: module.PricingWizardModal })));
+
+function DeferredPricingWizard() {
+  const { isOpen } = usePricingWizard();
+  return isOpen ? <Suspense fallback={null}><PricingWizardModal /></Suspense> : null;
+}
 
 function App() {
   const [user, setUser] = useState();
-
-  const router = createBrowserRouter([
-    { path: "/login", element: <Login /> },
-    { path: "/register", element: <Register /> },
-    { path: "/explore-demo", element: <ExploreDemo /> },
-    { path: "/pilot", element: <Pilot /> },
-    { path: "/", element: <Home /> },
-    { path: "/resources", element: <Resources /> },
-    { path: "/resources/:slug", element: <Resources /> },
-    { path: "/quickstart", element: <QuickStart /> },
-    { path: "/support", element: <Support /> },
-    { path: "/privacy", element: <Privacy /> },
-    { path: "/careers", element: <Careers /> },
-    { path: "/pages/logos", element: <Logos /> },
-    {
-      path: "/linkedin",
-      element: <Navigate replace to="/social/linkedin" />,
-    },
-    { path: "/social", element: <SocialRedirect /> },
-    { path: "/social/:source", element: <SocialRedirect /> },
-
-    // NEW: Shareable quote page (pricing wizard is now a modal)
-    { path: "/pricing/quote/:id", element: <PublicQuotePage /> },
-    { path: "/news-letter", element: <NewsletterViewer /> },
-    { path: "/news-letter/view/:slug", element: <NewsletterViewer /> },
-  ]);
+  const router = createBrowserRouter([{
+    element: <SearchLayout />,
+    children: [
+      { path: "/login", element: <Login /> },
+      { path: "/register", element: <Register /> },
+      { path: "/explore-demo", element: <ExploreDemo /> },
+      { path: "/pilot", element: <Pilot /> },
+      { path: "/", element: <Home /> },
+      { path: "/resources", element: <Resources /> },
+      { path: "/resources/:slug", element: <Resources /> },
+      { path: "/quickstart", element: <QuickStart /> },
+      { path: "/support", element: <Support /> },
+      { path: "/privacy", element: <Privacy /> },
+      { path: "/careers", element: <Careers /> },
+      { path: "/pages/logos", element: <Logos /> },
+      { path: "/linkedin", element: <Navigate replace to="/social/linkedin" /> },
+      { path: "/social", element: <SocialRedirect /> },
+      { path: "/social/:source", element: <SocialRedirect /> },
+      { path: "/pricing/quote/:id", element: <PublicQuotePage /> },
+      { path: "/news-letter", element: <NewsletterViewer /> },
+      { path: "/news-letter/view/:slug", element: <NewsletterViewer /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  }]);
 
   return (
     <PricingWizardProvider>
       <AuthContext.Provider value={{ user, setUser }}>
         <RouterProvider router={router} />
-        <PricingWizardModal />
+        <DeferredPricingWizard />
       </AuthContext.Provider>
     </PricingWizardProvider>
   );

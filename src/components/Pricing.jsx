@@ -1,3 +1,4 @@
+import { trackConfirmedConversion } from "../lib/aiReferrals.js";
 import { useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { submitPricingLead } from '../api/pricingLead';
@@ -23,7 +24,7 @@ export function Pricing() {
     if (step === 1) {if (!values.team_size) {setError('Select your maintenance team size.');return;} move(2);return;}
     if (!values.first_name.trim() || !values.last_name.trim() || !values.company_name.trim()) {setError('Enter your name and company name.');return;}
     submitting.current = true;setBusy(true);setError('');
-    try {setResult(await submitPricingLead(values));requestAnimationFrame(()=>heading.current?.focus());}
+    try {setResult(await submitPricingLead(values));trackConfirmedConversion("pricing_request");requestAnimationFrame(()=>heading.current?.focus());}
     catch(err) {setError(err.name === 'TimeoutError' ? 'We could not confirm receipt in time. Please contact support before resubmitting.' : err.message);}
     finally {submitting.current=false;setBusy(false);}
   }
