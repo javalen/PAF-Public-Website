@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { getSearchMetadata, indexablePaths } from '../src/lib/searchMetadata.js';
 import { resources } from '../src/data/resources.js';
+import { solutions } from '../src/data/solutions.js';
 import { getAcquisition, trackAiReferral, trackConfirmedConversion } from '../src/lib/aiReferrals.js';
 
 test('every sitemap page contains its own content, canonical, metadata and valid JSON-LD without JavaScript', () => {
@@ -48,6 +49,22 @@ test('utility, unknown and dynamic routes are excluded from indexing; trailing s
   for (const path of ['/login', '/register', '/pages/logos', '/pricing/quote/private-id', '/news-letter/view/example', '/missing', '/resources/missing']) assert.equal(getSearchMetadata(path).noindex, true, path);
   assert.deepEqual(getSearchMetadata('/pilot/'), getSearchMetadata('/pilot'));
   for (const file of ['dist/spa.html', 'dist/404.html', 'dist/register/index.html', 'dist/login/index.html']) assert.ok(fs.readFileSync(file, 'utf8').includes('noindex, follow'), file);
+});
+
+test('solution pages expose their workflows, guide links and existing conversion destinations in initial HTML', () => {
+  const home = fs.readFileSync('dist/index.html', 'utf8');
+  for (const [path, page] of Object.entries(solutions)) {
+    const html = fs.readFileSync('dist' + path + '/index.html', 'utf8');
+    assert.ok(home.includes('href="' + path + '"'), path + ' discoverable from home');
+    assert.deepEqual(getSearchMetadata(path + '/'), getSearchMetadata(path));
+    for (const [heading] of page.steps) assert.ok(html.includes(heading), heading);
+    for (const destination of ['/explore-demo', '/pilot', '/#pricing', '/register', page.related]) assert.ok(html.includes('href="' + destination + '"'), destination);
+    for (const slug of page.guides) {
+      assert.ok(resources.some(item => item.slug === slug), slug + ' valid guide');
+      assert.ok(html.includes('href="/resources/' + slug + '"'), slug);
+      assert.ok(fs.readFileSync('dist/resources/' + slug + '/index.html', 'utf8').includes('href="' + path + '"'), slug + ' links back');
+    }
+  }
 });
 
 test('acquisition persists into confirmed conversions without contact data; Bing is not labeled AI', () => {

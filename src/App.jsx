@@ -8,6 +8,7 @@ import { PricingWizardProvider, usePricingWizard } from "./components/pricing-wi
 import "./App.css";
 
 const Resources = lazy(() => import("./pages/Resources"));
+const Solution = lazy(() => import("./pages/Solution"));
 const Register = lazy(() => import("./pages/Register"));
 const Login = lazy(() => import("./pages/Login"));
 const QuickStart = lazy(() => import("./pages/QuickStart"));
@@ -38,6 +39,8 @@ function App() {
       { path: "/explore-demo", element: <ExploreDemo /> },
       { path: "/pilot", element: <Pilot /> },
       { path: "/", element: <Home /> },
+      { path: "/hoa-maintenance", element: <Solution /> },
+      { path: "/reserve-planning", element: <Solution /> },
       { path: "/resources", element: <Resources /> },
       { path: "/resources/:slug", element: <Resources /> },
       { path: "/quickstart", element: <QuickStart /> },

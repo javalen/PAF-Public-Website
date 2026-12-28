@@ -1,6 +1,8 @@
 import { SITE, resources } from '../data/resources.js';
+import { solutions } from '../data/solutions.js';
 
 export const publicPages = {
+  ...Object.fromEntries(Object.entries(solutions).map(([path, page]) => [path, { title: page.title, description: page.description }])),
   '/': { title: 'Predictaf | Preventive Maintenance & Reserve Intelligence', description: 'Predictaf connects CMMS operations with system-level and facility-level Reserve Studies, helping property teams turn maintenance evidence into clearer capital plans.' },
   '/pilot': { title: 'Founding Community Pilot | Predictaf', description: 'Five HOA communities. A 90-day working partnership to bring assets, maintenance, documents, work requests, and reserve priorities into view with Predictaf.' },
   '/explore-demo': { title: 'Explore the Maintenance & Reserve Planning Demo | Predictaf', description: 'Explore Predictaf with a populated facility portfolio. See building assets, maintenance, inspections, and reserve planning in a guided demo workflow.' },

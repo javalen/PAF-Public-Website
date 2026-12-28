@@ -32,6 +32,26 @@
   "routes": [
     {
       "type": "rewrite",
+      "source": "/hoa-maintenance",
+      "destination": "/hoa-maintenance/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/hoa-maintenance/",
+      "destination": "/hoa-maintenance/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/reserve-planning",
+      "destination": "/reserve-planning/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/reserve-planning/",
+      "destination": "/reserve-planning/index.html"
+    },
+    {
+      "type": "rewrite",
       "source": "/pilot",
       "destination": "/pilot/index.html"
     },
