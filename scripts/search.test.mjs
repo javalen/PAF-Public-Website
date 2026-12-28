@@ -38,6 +38,9 @@ test('every sitemap page contains its own content, canonical, metadata and valid
   for (const article of resources) {
     const html = fs.readFileSync(`dist/resources/${article.slug}/index.html`, 'utf8');
     assert.ok(html.includes(article.sections[0][0]), article.slug + ' article body');
+    const description = getSearchMetadata('/resources/' + article.slug).description;
+    assert.equal(description, article.metaDescription);
+    assert.ok(description.length >= 100 && description.length <= 160, article.slug + ' concise search description');
   }
 });
 

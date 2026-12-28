@@ -3,6 +3,7 @@ export const resources = [
   {
     "slug": "preventive-maintenance-guide",
     "title": "What is preventive maintenance software for apartment buildings?",
+    "metaDescription": "Learn how preventive maintenance software helps apartment teams organize assets, recurring work, inspections, and service history for capital planning.",
     "answer": "Preventive maintenance software helps property teams record building assets, schedule recurring work, document inspections, and retain service history. It supports planned maintenance instead of relying only on emergency repairs.",
     "sections": [
       [
@@ -22,6 +23,7 @@ export const resources = [
   {
     "slug": "apartment-building-maintenance-checklist",
     "title": "What belongs on an apartment building maintenance checklist?",
+    "metaDescription": "Build an apartment maintenance checklist covering shared equipment, building systems, exterior conditions, responsible owners, and follow-up work.",
     "answer": "An apartment building maintenance checklist should cover common-area equipment, building systems, safety-related observations, the exterior, and follow-up work. Each item needs an owner, a record of findings, and a route for corrective action.",
     "sections": [
       [
@@ -41,6 +43,7 @@ export const resources = [
   {
     "slug": "cmms-for-property-managers",
     "title": "How do you choose CMMS software for multifamily property management?",
+    "metaDescription": "Compare CMMS software for property managers using real workflows for assets, preventive maintenance, inspections, mobile teams, and capital planning.",
     "answer": "Choose a computerized maintenance management system (CMMS) by testing how it handles your assets, recurring maintenance, work orders, inspections, mobile field work, and reporting. The best fit depends on your portfolio, team, and existing systems.",
     "sections": [
       [
@@ -60,6 +63,7 @@ export const resources = [
   {
     "slug": "hvac-maintenance-schedule",
     "title": "How often should HVAC systems be inspected in commercial buildings?",
+    "metaDescription": "Plan commercial HVAC inspections using equipment manuals, operating conditions, service history, and qualified advice rather than a generic schedule.",
     "answer": "There is no single inspection interval for every commercial HVAC system. Set the schedule using the manufacturer’s maintenance instructions, equipment type, operating hours, environment, service history, and applicable requirements.",
     "sections": [
       [
@@ -79,6 +83,7 @@ export const resources = [
   {
     "slug": "building-asset-inventory",
     "title": "What should a building asset inventory include?",
+    "metaDescription": "Create a building asset inventory with equipment details, condition, service records, documents, and replacement assumptions to support capital planning.",
     "answer": "A building asset inventory should identify each maintainable component, where it is located, its specifications, condition, service history, and supporting documents. For capital planning, include replacement assumptions and their sources.",
     "sections": [
       [
@@ -98,6 +103,7 @@ export const resources = [
   {
     "slug": "reactive-preventive-predictive-maintenance",
     "title": "What is the difference between reactive, preventive, and predictive maintenance?",
+    "metaDescription": "Understand reactive, preventive, and predictive maintenance, how each approach works, and how to choose a practical strategy for building assets.",
     "answer": "Reactive maintenance responds to a fault after it occurs. Preventive maintenance schedules work at planned intervals. Predictive maintenance uses condition information to decide when intervention may be needed.",
     "sections": [
       [
@@ -117,6 +123,7 @@ export const resources = [
   {
     "slug": "capital-planning-guide",
     "title": "How should HOAs plan long-term capital reserves?",
+    "metaDescription": "Learn how HOA boards can inventory shared assets, review condition and replacement costs, compare funding scenarios, and update reserve assumptions.",
     "answer": "HOA capital reserve planning starts with an inventory of shared components, their condition, replacement timing, and estimated costs. The board can then review funding scenarios and update assumptions as new maintenance and inspection evidence becomes available.",
     "sections": [
       [
@@ -136,6 +143,7 @@ export const resources = [
   {
     "slug": "predictaf-vs-spreadsheets",
     "title": "Predictaf vs spreadsheets: when should property teams move?",
+    "metaDescription": "Compare spreadsheets with connected property maintenance software for recurring tasks, inspection evidence, team coordination, and reserve planning.",
     "answer": "Spreadsheets can work for a small, simple asset list. A connected maintenance platform becomes useful when recurring tasks, multiple team members, inspection evidence, and capital assumptions become difficult to keep consistent across files.",
     "sections": [
       [
@@ -155,6 +163,7 @@ export const resources = [
   {
     "slug": "predictaf-vs-property-management-software",
     "title": "How is Predictaf different from traditional property management software?",
+    "metaDescription": "See how Predictaf physical asset maintenance and reserve planning fit alongside resident, leasing, and accounting tools in property management.",
     "answer": "Predictaf focuses on physical asset maintenance and reserve intelligence. Property management platforms commonly organize resident, leasing, or accounting workflows; the exact scope varies by product. Evaluate how both fit your operating process.",
     "sections": [
       [
@@ -174,6 +183,7 @@ export const resources = [
   {
     "slug": "inspection-work-orders",
     "title": "How do building inspections become actionable work orders?",
+    "metaDescription": "Turn building inspection findings into work orders with clear asset details, priorities, ownership, repair evidence, and a documented resolution.",
     "answer": "An inspection becomes actionable when each issue identifies the asset, describes the finding, assigns responsibility and priority, and records the work required. Closing the work order should leave evidence of the resolution.",
     "sections": [
       [
