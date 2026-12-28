@@ -1,5 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { trackAiReferral } from "./lib/aiReferrals.js";
 trackAiReferral();
@@ -15,8 +15,13 @@ import "@fontsource/funnel-display/latin-700.css";
 
 import "./index.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const application = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
+// Keep generated public content visible while lazy route code loads. Empty
+// utility shells still mount normally; the server render shares the boundary.
+if (root.hasChildNodes() && document.getElementById('page-schema')) hydrateRoot(root, application);
+else createRoot(root).render(application);

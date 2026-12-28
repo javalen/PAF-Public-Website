@@ -27,6 +27,7 @@ test('generated entry pages stay within CSS budgets and preload only their route
   const home = fs.readFileSync('dist/index.html', 'utf8');
   const pilot = fs.readFileSync('dist/pilot/index.html', 'utf8');
   assert.match(home, /<picture><source[^>]*image\/webp/);
+  assert.ok(home.includes('<!--$-->') && home.includes('<!--/$-->'), 'generated Suspense boundary supports public-page hydration');
   assert.match(home, /width="1774" height="887"[^>]*loading="lazy"/);
   assert.match(pilot, /width="1774" height="887"[^>]*loading="eager"[^>]*fetchPriority="high"/i);
 });

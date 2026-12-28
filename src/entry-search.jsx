@@ -1,4 +1,5 @@
 import { renderToString } from 'react-dom/server';
+import { Suspense } from 'react';
 import { StaticRouter } from 'react-router-dom/server';
 import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
@@ -18,7 +19,7 @@ export function render(path) {
   return renderToString(
     <StaticRouter location={path}>
       <PricingWizardProvider>
-        <Routes>
+        <Suspense fallback={null}><Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/hoa-maintenance" element={<Solution />} />
@@ -31,7 +32,7 @@ export function render(path) {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/quickstart" element={<QuickStart />} />
-        </Routes>
+        </Routes></Suspense>
       </PricingWizardProvider>
     </StaticRouter>
   );
