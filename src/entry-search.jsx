@@ -3,6 +3,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import Resources from './pages/Resources';
+import About from './pages/About';
 import Solution from './pages/Solution';
 import Pilot from './pages/Pilot';
 import ExploreDemo from './pages/ExploreDemo';
@@ -19,6 +20,7 @@ export function render(path) {
       <PricingWizardProvider>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
           <Route path="/hoa-maintenance" element={<Solution />} />
           <Route path="/reserve-planning" element={<Solution />} />
           <Route path="/resources" element={<Resources />} />

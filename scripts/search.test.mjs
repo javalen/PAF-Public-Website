@@ -53,6 +53,18 @@ test('utility, unknown and dynamic routes are excluded from indexing; trailing s
   for (const file of ['dist/spa.html', 'dist/404.html', 'dist/register/index.html', 'dist/login/index.html']) assert.ok(fs.readFileSync(file, 'utf8').includes('noindex, follow'), file);
 });
 
+test('About page explains evidence and human review, has organization schema and is linked from public content', () => {
+  const html = fs.readFileSync('dist/about/index.html', 'utf8');
+  for (const text of ['Keep the evidence with the asset', 'Review the system outlook', 'See the facility impact', 'Approve and preserve the explanation', 'Where human review is required', 'Evidence and asset identity', 'Condition and replacement assumptions', 'Funding and official plan changes', 'Requirements and professional scope', 'where configured policy allows']) assert.ok(html.includes(text), text);
+  for (const href of ['/hoa-maintenance', '/reserve-planning', '/resources/building-asset-inventory', '/resources/inspection-work-orders', '/resources/capital-planning-guide', '/explore-demo', '/pilot', '/#pricing', '/register', '/privacy']) assert.ok(html.includes('href="' + href + '"'), href);
+  const page = getSearchMetadata('/about');
+  assert.equal(page.schema['@type'], 'AboutPage');
+  assert.deepEqual(page.schema.about, { '@id': 'https://www.predictaf.com/#organization' });
+  assert.deepEqual(getSearchMetadata('/about/'), page);
+  assert.equal(page.breadcrumbs.itemListElement.at(-1).name, 'About');
+  for (const path of ['/', '/hoa-maintenance', '/reserve-planning', '/resources', '/resources/capital-planning-guide']) assert.ok(fs.readFileSync('dist' + (path === '/' ? '' : path) + '/index.html', 'utf8').includes('href="/about"'), path + ' About discovery link');
+});
+
 test('every guide renders its own example, checklist, cited sources and product links before JavaScript', () => {
   assert.deepEqual(Object.keys(guideDetails).sort(), resources.map(article => article.slug).sort());
   const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');

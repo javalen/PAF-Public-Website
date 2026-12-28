@@ -25,6 +25,6 @@ export default function Solution() {
         <aside className="resource-cta"><h2>Choose your next step</h2><p>See the product, discuss your community, or start organizing your assets.</p><div className="solution-actions"><a href="/explore-demo">Explore a demo →</a><a href="/pilot">Discuss the pilot →</a><a href="/#pricing">Request pricing →</a><a href="/register">Start a trial →</a></div></aside>
       </div>
     </main>
-    <footer className="resource-header"><a href="/">Predictaf home</a><a href="/support">Support</a><a href="/privacy">Privacy</a></footer>
+    <footer className="resource-header"><a href="/">Predictaf home</a><a href="/about">About Predictaf</a><a href="/support">Support</a><a href="/privacy">Privacy</a></footer>
   </div>;
 }

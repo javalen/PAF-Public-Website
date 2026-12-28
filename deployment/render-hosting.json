@@ -52,6 +52,16 @@
     },
     {
       "type": "rewrite",
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/about/",
+      "destination": "/about/index.html"
+    },
+    {
+      "type": "rewrite",
       "source": "/pilot",
       "destination": "/pilot/index.html"
     },

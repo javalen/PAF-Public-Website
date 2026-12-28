@@ -5,6 +5,7 @@ import { guideDetails, guideSources, GUIDE_UPDATED_ON } from '../data/guideDetai
 export const publicPages = {
   ...Object.fromEntries(Object.entries(solutions).map(([path, page]) => [path, { title: page.title, description: page.description }])),
   '/': { title: 'Predictaf | Preventive Maintenance & Reserve Intelligence', description: 'Predictaf connects CMMS operations with system-level and facility-level Reserve Studies, helping property teams turn maintenance evidence into clearer capital plans.' },
+  '/about': { title: 'About Predictaf | Maintenance Evidence & Reserve Planning', description: 'Learn how Predictaf connects asset maintenance, inspections, and service history to reserve planning, and where people review evidence and approve decisions.' },
   '/pilot': { title: 'Founding Community Pilot | Predictaf', description: 'Five HOA communities. A 90-day working partnership to bring assets, maintenance, documents, work requests, and reserve priorities into view with Predictaf.' },
   '/explore-demo': { title: 'Explore the Maintenance & Reserve Planning Demo | Predictaf', description: 'Explore Predictaf with a populated facility portfolio. See building assets, maintenance, inspections, and reserve planning in a guided demo workflow.' },
   '/resources': { title: 'Property Maintenance Resources | Predictaf', description: 'Practical guides to building assets, preventive maintenance, inspections, CMMS selection, and capital planning.' },
@@ -33,9 +34,10 @@ export function getSearchMetadata(pathname) {
   const description = page?.description || 'Explore Predictaf property maintenance and reserve planning resources.';
   const schema = {
     '@context': 'https://schema.org',
-    '@type': article ? 'Article' : path === '/resources' ? 'CollectionPage' : 'WebPage',
+    '@type': article ? 'Article' : path === '/resources' ? 'CollectionPage' : path === '/about' ? 'AboutPage' : 'WebPage',
     '@id': url + '#page', url, name: title, description,
     isPartOf: { '@id': SITE + '/#website' },
+    ...(path === '/about' ? { about: { '@id': SITE + '/#organization' } } : {}),
     ...(article ? {
       headline: article.title, mainEntityOfPage: url,
       author: { '@id': SITE + '/#organization' }, publisher: { '@id': SITE + '/#organization' },
@@ -50,7 +52,7 @@ export function getSearchMetadata(pathname) {
     itemListElement: [
       { name: 'Home', item: SITE + '/' },
       ...(article ? [{ name: 'Resources', item: SITE + '/resources' }] : []),
-      { name: article?.title || title.replace(' | Predictaf', ''), item: url },
+      { name: path === '/about' ? 'About' : article?.title || title.replace(' | Predictaf', ''), item: url },
     ].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
   };
   return { path, url, title, description, noindex, schema, breadcrumbs, ogType: article ? 'article' : 'website' };

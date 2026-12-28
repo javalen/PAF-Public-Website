@@ -738,6 +738,7 @@ function SiteFooter() {
         </div>
         <div>
           <strong>Company</strong>
+          <Link to="/about">About Predictaf</Link>
           <Link to="/careers">Careers</Link>
           <Link to="/support">Support</Link>
           <Link to="/resources">Maintenance resources</Link>
