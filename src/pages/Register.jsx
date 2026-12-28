@@ -1,7 +1,5 @@
 import { trackConfirmedConversion } from "../lib/aiReferrals.js";
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import GooglePlacesAutocomplete from "react-google-places-autocomplete";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import InputMask from "react-input-mask";
 import useEmail from "../utils/email";
 import PafButton from "../components/ui/PafButton";
@@ -9,11 +7,11 @@ import TextHighlight from "../components/ui/TextHighlight";
 import DarkModeToggle from "../components/ui/DarkModeToggle";
 import LogoLight from "../assets/predictaf-logo.svg";
 import LogoDark from "../assets/predictaf-logo-dark.svg";
-import RegisterImage from "../assets/registerImage.jpg";
-import RegisterImage2 from "../assets/registerImage2.jpg";
+import RegistrationBackdrop from "../components/RegistrationBackdrop";
 import { ArrowRight, ArrowLeft, CheckCircle2, SquareCheck, Calendar } from "lucide-react";
 
 const API_KEY = import.meta.env.VITE_PUBLIC_GOOGLE_PLACES_API;
+const GooglePlacesAutocomplete = lazy(() => import("react-google-places-autocomplete"));
 
 const CLIENTS_SVR_URL = (
   import.meta.env.VITE_CLIENTS_SVR_URL ||
@@ -106,38 +104,26 @@ export default function Register() {
 
   // Animate the ticker word in/out like a split-flap train board (top → bottom).
   useEffect(() => {
-    if (!TICKER_ENABLED || !tickerWordRef.current) return;
+    if (!TICKER_ENABLED || !tickerWordRef.current || !window.matchMedia('(min-width: 1024px)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const el = tickerWordRef.current;
-
-    const cycle = () => {
-      // Animate current word out (slide down + fade)
-      gsap.to(el, {
-        y: 18,
-        opacity: 0,
-        duration: TICKER_DURATION_S,
-        ease: "power2.in",
-        onComplete: () => {
-          tickerIndexRef.current =
-            (tickerIndexRef.current + 1) % TICKER_WORDS.length;
-          el.textContent = TICKER_WORDS[tickerIndexRef.current];
-
-          // Snap to top position off-screen, then slide in
-          gsap.fromTo(
-            el,
-            { y: -18, opacity: 0 },
-            { y: 0, opacity: 1, duration: TICKER_DURATION_S, ease: "power2.out" }
-          );
-        },
-      });
+    if (typeof el.animate !== 'function') return;
+    let animation;
+    let disposed = false;
+    const cycle = async () => {
+      if (document.hidden) return;
+      try {
+        animation = el.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(18px)', opacity: 0 }], { duration: TICKER_DURATION_S * 1000, easing: 'ease-in' });
+        await animation.finished;
+        if (disposed) return;
+        tickerIndexRef.current = (tickerIndexRef.current + 1) % TICKER_WORDS.length;
+        el.textContent = TICKER_WORDS[tickerIndexRef.current];
+        animation = el.animate([{ transform: 'translateY(-18px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: TICKER_DURATION_S * 1000, easing: 'ease-out' });
+      } catch { /* Cancellation during navigation is expected. */ }
     };
-
-    // Set initial state
-    gsap.set(el, { y: 0, opacity: 1 });
     el.textContent = TICKER_WORDS[0];
-
     tickerTimerRef.current = setInterval(cycle, TICKER_INTERVAL_MS);
-    return () => clearInterval(tickerTimerRef.current);
+    return () => { disposed = true; clearInterval(tickerTimerRef.current); animation?.cancel(); };
   }, []);
 
   // Keep logo and styles in sync with global theme class toggled by DarkModeToggle.
@@ -604,11 +590,7 @@ export default function Register() {
   return (
     <div className="min-h-screen flex bg-backgroundPrimary dark:bg-backgroundPrimary-dark">
       <div className="hidden lg:block lg:w-1/2 relative overflow-hidden">
-        <img
-          src={step === 1 ? RegisterImage : RegisterImage2}
-          alt="Predictaf registration"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <RegistrationBackdrop first={step === 1} />
         {/* <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10" /> */}
         <div className="absolute inset-0" />
 
@@ -875,7 +857,7 @@ export default function Register() {
                     <label className="mb-2 block text-sm font-medium font-['Roboto'] leading-normal tracking-normal text-textPrimary dark:text-textPrimary-dark">
                           Address <span className="text-textTagFalse">*</span>
                     </label>
-                    <GooglePlacesAutocomplete
+                    <Suspense fallback={<p role="status">Loading address search…</p>}><GooglePlacesAutocomplete
                       apiKey={API_KEY}
                       selectProps={{
                         placeholder: "Address",
@@ -892,7 +874,7 @@ export default function Register() {
                           }),
                         },
                       }}
-                    />
+                    /></Suspense>
                     {(submitted || draft.addressTouched) &&
                       draft.addressLabel === "Address" && (
                         <p className="mt-2 font-['Roboto'] text-sm font-normal leading-normal tracking-normal text-colorError">

@@ -36,9 +36,9 @@ import googlePlayBadge from "../assets/googlePlay.svg";
 import "./Home.css";
 import "./Resources.css";
 import { homeFaqs } from "../data/resources.js";
+import ResponsiveStoryImage from "../components/StoryImage";
 
 const DEMO_URL = "https://calendar.app.google/p3Bi6LnTTzgfpo8M7";
-const STORY_IMAGE = "/reserve-operations-story.jpg";
 const IOS_APP_URL = "https://apps.apple.com/us/app/predictaf-mobile/id6738309158";
 const ANDROID_APP_URL = "https://play.google.com/store/apps/details?id=com.predictiveaf.mobile";
 
@@ -482,7 +482,7 @@ function ReserveLevels() {
 function StoryImage() {
   return (
     <section className="reserve-story-image">
-      <img loading="lazy" decoding="async" src={STORY_IMAGE} alt="A property manager and building engineer reviewing rooftop HVAC equipment at a multifamily community" />
+      <ResponsiveStoryImage alt="A property manager and building engineer reviewing rooftop HVAC equipment at a multifamily community" />
       <div className="reserve-story-overlay" />
       <div className="reserve-container reserve-story-content">
         <span className="reserve-kicker">A living capital plan</span>
@@ -630,14 +630,14 @@ function MobileAppDownload() {
           {stores.map((store) => (
             <article className="reserve-download-card" key={store.name}>
               <a className="reserve-qr-link" href={store.url} target="_blank" rel="noreferrer" aria-label={`Open Predictaf on ${store.name}`}>
-                <img src={store.qr} alt={`QR code for Predictaf on ${store.name}`} />
+                <img src={store.qr} width="512" height="512" loading="lazy" decoding="async" alt={`QR code for Predictaf on ${store.name}`} />
               </a>
               <div className="reserve-download-copy">
                 <span>{store.platform}</span>
                 <h3 className={store.name === "Apple App Store" ? "whitespace-nowrap" : undefined}>{store.name}</h3>
                 <p>{store.description}</p>
                 <a className="reserve-store-link" href={store.url} target="_blank" rel="noreferrer">
-                  <img src={store.badge} alt={store.badgeAlt} />
+                  <img src={store.badge} loading="lazy" decoding="async" alt={store.badgeAlt} />
                 </a>
                 <a className="reserve-qr-download" href={store.qr} download={store.qrDownload}>
                   <Download aria-hidden="true" /> Download QR code

@@ -1272,7 +1272,7 @@ body {
   background: #0b2238;
 }
 
-.reserve-story-image > img,
+.reserve-story-image > picture > img,
 .reserve-story-overlay {
   position: absolute;
   inset: 0;
@@ -1280,7 +1280,7 @@ body {
   height: 100%;
 }
 
-.reserve-story-image > img {
+.reserve-story-image > picture > img {
   object-fit: cover;
   object-position: center;
 }
@@ -2190,7 +2190,7 @@ body {
     padding-bottom: 64px;
   }
 
-  .reserve-story-image > img {
+  .reserve-story-image > picture > img {
     object-position: 64% center;
   }
 

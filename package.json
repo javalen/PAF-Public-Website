@@ -8,7 +8,7 @@
     "build": "vite build && node scripts/generate-search-pages.mjs",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "test:seo": "node --test scripts/search.test.mjs scripts/render-routing.test.mjs",
+    "test:seo": "node --test scripts/search.test.mjs scripts/render-routing.test.mjs scripts/performance.test.mjs",
     "verify:hosting": "node scripts/verify-hosting.mjs"
   },
   "dependencies": {

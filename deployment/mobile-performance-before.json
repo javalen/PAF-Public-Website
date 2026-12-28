@@ -1,0 +1,55 @@
+{
+  "kind": "static resource inventory, not Core Web Vitals",
+  "time": "2026-12-28T20:56:09.807Z",
+  "pages": [
+    {
+      "path": "/",
+      "htmlBytes": 56535,
+      "stylesheetCount": 4,
+      "cssUncompressedBytes": 184350,
+      "fontFaces": 35
+    },
+    {
+      "path": "/explore-demo",
+      "htmlBytes": 9623,
+      "stylesheetCount": 4,
+      "cssUncompressedBytes": 184350,
+      "fontFaces": 35
+    },
+    {
+      "path": "/pilot",
+      "htmlBytes": 18199,
+      "stylesheetCount": 4,
+      "cssUncompressedBytes": 184350,
+      "fontFaces": 35
+    },
+    {
+      "path": "/register",
+      "htmlBytes": 3586,
+      "stylesheetCount": 4,
+      "cssUncompressedBytes": 184350,
+      "fontFaces": 35
+    }
+  ],
+  "javascript": {
+    "main": {
+      "asset": "/assets/main-CVBn1NN2.js",
+      "uncompressedBytes": 301503,
+      "gzipBytes": 95145
+    },
+    "registrationEntry": {
+      "asset": "/assets/Register-gT7X2T5j.js",
+      "uncompressedBytes": 253112,
+      "gzipBytes": 89104
+    }
+  },
+  "images": {
+    "storyOriginalBytes": 265087,
+    "registrationFirstOriginalBytes": 1231560,
+    "registrationSecondOriginalBytes": 1209664
+  },
+  "labLimitations": [
+    "Throttled browser trace failed to return results; session closed and viewport reset.",
+    "PageSpeed mobile API returned HTTP 429. No valid Lighthouse or Core Web Vitals timing baseline is claimed."
+  ]
+}

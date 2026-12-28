@@ -5,13 +5,13 @@ import { trackAiReferral } from "./lib/aiReferrals.js";
 trackAiReferral();
 
 // Import fonts
-import "@fontsource/roboto/400.css";
-import "@fontsource/roboto/500.css";
-import "@fontsource/roboto/700.css";
-import "@fontsource/funnel-display/300.css";
-import "@fontsource/funnel-display/400.css";
-import "@fontsource/funnel-display/500.css";
-import "@fontsource/funnel-display/700.css";
+import "@fontsource/roboto/latin-400.css";
+import "@fontsource/roboto/latin-500.css";
+import "@fontsource/roboto/latin-700.css";
+import "@fontsource/funnel-display/latin-300.css";
+import "@fontsource/funnel-display/latin-400.css";
+import "@fontsource/funnel-display/latin-500.css";
+import "@fontsource/funnel-display/latin-700.css";
 
 import "./index.css";
 

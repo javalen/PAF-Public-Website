@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { build } from 'vite';
 import { createRenderHostingConfig } from './render-routing.mjs';
+import { pageAssets } from './page-assets.mjs';
 import react from '@vitejs/plugin-react';
 import { SITE } from '../src/data/resources.js';
 import { guideDetails, GUIDE_UPDATED_ON } from '../src/data/guideDetails.js';
@@ -17,7 +18,12 @@ await build({
 });
 const { render } = await import('../dist-ssr/entry-search.js');
 const template = fs.readFileSync('dist/index.html', 'utf8');
-const stylesheets = fs.readdirSync('dist/assets').filter(name => name.endsWith('.css'));
+const manifest = JSON.parse(fs.readFileSync('dist/.vite/manifest.json', 'utf8'));
+const criticalFonts = ['roboto-latin-400-normal-', 'funnel-display-latin-400-normal-'].map(prefix => {
+  const file = fs.readdirSync('dist/assets').find(name => name.startsWith(prefix) && name.endsWith('.woff2'));
+  if (!file) throw new Error('Missing critical font: ' + prefix);
+  return '/assets/' + file;
+});
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const organization = {
   '@context': 'https://schema.org', '@type': 'Organization',
@@ -48,8 +54,10 @@ function pageHtml(path, body) {
 ${schemas.map(schema => `<script type="application/ld+json">${json(schema)}</script>`).join('')}
 ${page.noindex ? '' : `<script id="page-schema" type="application/ld+json">${json(page.schema)}</script>`}
 ${page.breadcrumbs ? `<script id="breadcrumb-schema" type="application/ld+json">${json(page.breadcrumbs)}</script>` : ''}`;
-  const styles = stylesheets.filter(name => !html.includes('/assets/' + name)).map(name => `<link rel="stylesheet" href="/assets/${name}"/>`).join('');
-  return html.replace('</head>', () => head + styles + '</head>').replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  const assets = pageAssets(manifest, path);
+  const styles = assets.styles.filter(file => !html.includes('/' + file)).map(file => `<link rel="stylesheet" href="/${file}"/>`).join('');
+  const preload = criticalFonts.map(file => `<link rel="preload" as="font" type="font/woff2" href="${file}" crossorigin/>`).join('') + (assets.entry ? `<link rel="modulepreload" href="/${assets.entry}"/>` : '');
+  return html.replace('</head>', () => head + styles + preload + '</head>').replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
 // Preserve a noindex shell for the host's SPA fallback. Known public routes have

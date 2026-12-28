@@ -1,6 +1,5 @@
 import { lazy, Suspense, useState } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
-import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import AuthContext from "./auth/context";
 import SearchLayout from "./components/SearchLayout";
@@ -8,6 +7,7 @@ import { PricingWizardProvider, usePricingWizard } from "./components/pricing-wi
 import "./App.css";
 
 const Resources = lazy(() => import("./pages/Resources"));
+const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Solution = lazy(() => import("./pages/Solution"));
 const Register = lazy(() => import("./pages/Register"));

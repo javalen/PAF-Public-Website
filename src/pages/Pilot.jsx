@@ -1,4 +1,5 @@
 import { trackConfirmedConversion } from "../lib/aiReferrals.js";
+import StoryImage from "../components/StoryImage";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -199,7 +200,7 @@ export default function Pilot() {
             </div>
 
             <div className="pilot-hero-art">
-              <img src="/reserve-operations-story.jpg" alt="Property team reviewing building equipment together" />
+              <StoryImage priority sizes="(max-width: 1024px) 100vw, 50vw" alt="Property team reviewing building equipment together" />
               <div className="pilot-hero-stamp" aria-label="Five communities, ninety days">
                 <span>THE INVITATION</span>
                 <strong>05</strong>
