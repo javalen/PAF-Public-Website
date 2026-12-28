@@ -15,7 +15,7 @@ commits can use `[skip render]` to avoid unnecessary deployments.
 
 ## Page routing and 404s
 
-`render-hosting.json` records the main site's configuration and 52 live rewrite
+`render-hosting.json` records the main site's configuration and 56 live rewrite
 rules. The build regenerates this manifest from the shared page inventory. It
 is a deployment manifest, not a self-applying Render Blueprint: effective rules
 remain configured in Render's Redirects/Rewrites editor. Apply route additions
