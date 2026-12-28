@@ -56,3 +56,30 @@ a working human-review anchor and no horizontal overflow at the tested mobile
 size. The homepage About link and About's pricing/demo links reached their
 expected destinations. No JavaScript errors were logged in the checked session.
 No business leads or trial accounts were created.
+
+## Search Console and Bing submission
+
+Completed December 28, 2026 for `https://www.predictaf.com/about`.
+
+- Google's stored index report initially said the URL was unknown/not indexed.
+  Its live smartphone test at 12:23:29 PM passed: available to Google, page can
+  be indexed, fetch successful, crawling and indexing allowed, self-canonical
+  correct, and one valid Breadcrumbs item.
+- Google's individual indexing request returned **Quota Exceeded**. It was not
+  accepted. The existing sitemap was successfully resubmitted and processed
+  with **Success, 21 discovered pages**, including About.
+- Bing initially reported Not discovered. Its actual live test at 12:23 passed
+  with **URL can be indexed by Bing**, **No SEO/GEO issues found**, and two markup
+  types detected. Bing accepted the individual indexing request and displayed
+  **Indexing requested**.
+- Bing's sitemap refresh was submitted; the final observed row was
+  **Processing, 20 discovered URLs** from its previous crawl. The live sitemap
+  contains 21 URLs. This count awaits processing.
+
+The existing one-time December 29, 9 AM Pacific follow-up was updated to include
+the pending Google About request and About's stored indexing status, alongside
+the three remaining guide requests and ten-guide checks. Index eligibility and
+accepted submissions do not establish that About is already indexed.
+
+[Google live inspection](https://search.google.com/u/1/search-console/inspect?resource_id=https%3A%2F%2Fwww.predictaf.com%2F&id=O2SrqJqmsSXysAvRB9xrng&alt_id=-oVFOyqb9f0IMm0ymgIrRQ)
+· [Bing inspection](https://www.bing.com/webmasters/urlinspection?siteUrl=https%3A%2F%2Fwww.predictaf.com%2F&urlToInspect=https%253A%252F%252Fwww.predictaf.com%252Fabout)
