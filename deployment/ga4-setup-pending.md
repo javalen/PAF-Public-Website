@@ -18,6 +18,14 @@ The owner subsequently authorized deploying these attribution improvements
 while GA4 administration remains paused. Deployment uses the existing Render
 auto-deploy from `main`; production bundle verification is reported separately.
 
+Deployed commit: `3f06406` (`Improve AI and organic conversion attribution`).
+Live HTTP verification confirmed status 200 and the updated shared bundle
+`/assets/main-BTubNQVP.js` on `/` (including pricing), `/explore-demo`, `/pilot`
+and `/register`. The bundle contains the new channel classification and paid
+click handling. The existing measurement ID remains `G-JFQD5BLRD5`. Six local
+tests and targeted ESLint passed. This confirms deployed code, not GA4 ingestion
+or production form transactions.
+
 The attribution helper now recognizes AI UTM sources even with an empty
 referrer, separates paid click IDs and paid campaign media from organic
 search, and adds fixed-value `acquisition_channel` and `ai_source` parameters
