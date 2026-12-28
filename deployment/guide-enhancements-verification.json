@@ -1,0 +1,120 @@
+{
+  "verifiedAt": "2026-12-28T20:03:34.537Z",
+  "deployedCommit": "23698fb",
+  "results": [
+    {
+      "path": "/resources/preventive-maintenance-guide",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "doe"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/apartment-building-maintenance-checklist",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "epa"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/cmms-for-property-managers",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "cmms"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/hvac-maintenance-schedule",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "doe",
+        "epa"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/building-asset-inventory",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "cmms",
+        "cai"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/reactive-preventive-predictive-maintenance",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "doe"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/capital-planning-guide",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "cai"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/predictaf-vs-spreadsheets",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "cmms"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/predictaf-vs-property-management-software",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "cmms"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    },
+    {
+      "path": "/resources/inspection-work-orders",
+      "status": 200,
+      "example": true,
+      "checklistItems": 5,
+      "sources": [
+        "cmms",
+        "epa"
+      ],
+      "productAndConversionLinks": true,
+      "articleMetadata": true
+    }
+  ],
+  "sitemapLastmodCount": 10
+}
