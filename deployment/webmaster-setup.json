@@ -1,0 +1,87 @@
+{
+  "recordedAt": "2026-12-28T19:11:05.719659+00:00",
+  "property": "https://www.predictaf.com/",
+  "account": "Predictaf business Google account",
+  "verificationMethod": "Permanent homepage meta tags, verified separately in each console",
+  "deployedSourceCommit": "b640f39e487e4ba83694faf3816c12bbd376ba9e",
+  "google": {
+    "sitemap": "https://www.predictaf.com/sitemap.xml",
+    "sitemapStatus": "Success",
+    "discoveredPages": 18,
+    "manualActions": "No issues detected",
+    "securityIssues": "No issues detected",
+    "liveChecks": [
+      {
+        "url": "https://www.predictaf.com/",
+        "indexedStatus": "URL is on Google",
+        "liveStatus": "URL is available to Google",
+        "crawlAllowed": true,
+        "pageFetch": "Successful",
+        "indexingAllowed": true,
+        "canonical": "https://www.predictaf.com/",
+        "indexingRequested": true
+      },
+      {
+        "url": "https://www.predictaf.com/resources",
+        "indexedStatus": "URL is on Google",
+        "liveStatus": "URL is available to Google",
+        "pageStatus": "Page can be indexed"
+      },
+      {
+        "url": "https://www.predictaf.com/resources/capital-planning-guide",
+        "indexedStatus": "URL is on Google",
+        "liveStatus": "URL is available to Google",
+        "pageStatus": "Page can be indexed"
+      },
+      {
+        "url": "https://www.predictaf.com/pilot",
+        "indexedStatus": "URL is unknown to Google",
+        "liveStatus": "URL is available to Google",
+        "pageStatus": "Page can be indexed",
+        "indexingRequested": true
+      },
+      {
+        "url": "https://www.predictaf.com/explore-demo",
+        "indexedStatus": "URL is on Google",
+        "liveStatus": "URL is available to Google",
+        "pageStatus": "Page can be indexed"
+      }
+    ]
+  },
+  "bing": {
+    "sitemap": "https://www.predictaf.com/sitemap.xml",
+    "sitemapStatus": "Success",
+    "discoveredUrls": 18,
+    "sitemapErrors": 0,
+    "sitemapWarnings": 0,
+    "liveChecks": [
+      {
+        "url": "https://www.predictaf.com/",
+        "indexedStatus": "Indexed successfully",
+        "liveStatus": "URL can be indexed by Bing",
+        "seoIssues": "No SEO/GEO issues found"
+      },
+      {
+        "url": "https://www.predictaf.com/resources",
+        "indexedStatus": "Discovered but not crawled",
+        "liveStatus": "URL can be indexed by Bing",
+        "seoIssues": "No SEO/GEO issues found",
+        "indexingRequested": true
+      },
+      {
+        "url": "https://www.predictaf.com/resources/capital-planning-guide",
+        "indexedStatus": "Not discovered",
+        "liveStatus": "URL can be indexed by Bing",
+        "seoIssues": "No SEO/GEO issues found",
+        "descriptionIssueResolved": true,
+        "indexingRequested": true
+      }
+    ]
+  },
+  "technicalAudit": "indexability-report.json",
+  "limitations": [
+    "Only sampled URLs received provider-side live tests; all 18 URLs received HTTP and directive checks.",
+    "Index status is a point-in-time observation taken before or alongside indexing requests, not an assertion that all URLs are indexed.",
+    "Sitemap processing and live-test eligibility do not guarantee index inclusion or rankings."
+  ]
+}

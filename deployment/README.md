@@ -7,8 +7,9 @@ Verified December 28, 2026. All **41 production acceptance checks pass**.
 | [pafpublic](https://dashboard.render.com/static/srv-cpvpo02ju9rs73aisfc0/settings) | Main static website | `dist` | www.predictaf.com; predictaf.com redirects to www |
 | [pafpublic-domain-redirect](https://dashboard.render.com/static/srv-dcpaun3tqb8s73aabgvg/settings) | Alternate-domain permanent redirects | `dist-redirect` | www.predictiveaf.com; predictiveaf.com redirects to www |
 
-Both services build `javalen/PAF-Public-Website` on `main`. The deployed source is
-`8e42890961a0974bb0aca4c1dac1cb72dbf5f751`. Existing website production environment
+Both services build `javalen/PAF-Public-Website` on `main`. The hosting rollout
+was deployed from `8e42890961a0974bb0aca4c1dac1cb72dbf5f751`; subsequent ownership
+and metadata updates are documented in [webmaster setup](webmaster-setup.md). Existing website production environment
 values and build command were preserved. Later documentation/verification-only
 commits can use `[skip render]` to avoid unnecessary deployments.
 

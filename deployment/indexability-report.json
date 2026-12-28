@@ -1,0 +1,443 @@
+{
+  "checkedAt": "2026-12-28T19:09:27.977906+00:00",
+  "sitemapUrl": "https://www.predictaf.com/sitemap.xml",
+  "sitemapUrlCount": 18,
+  "robotsTxt": "User-agent: *\nAllow: /\nSitemap: https://www.predictaf.com/sitemap.xml\n",
+  "checks": [
+    {
+      "url": "https://www.predictaf.com/",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 165
+    },
+    {
+      "url": "https://www.predictaf.com/pilot",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/pilot",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 155
+    },
+    {
+      "url": "https://www.predictaf.com/explore-demo",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/explore-demo",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 149
+    },
+    {
+      "url": "https://www.predictaf.com/resources",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 111
+    },
+    {
+      "url": "https://www.predictaf.com/support",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/support",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 113
+    },
+    {
+      "url": "https://www.predictaf.com/quickstart",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/quickstart",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 119
+    },
+    {
+      "url": "https://www.predictaf.com/privacy",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/privacy",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 112
+    },
+    {
+      "url": "https://www.predictaf.com/careers",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/careers",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 74
+    },
+    {
+      "url": "https://www.predictaf.com/resources/preventive-maintenance-guide",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/preventive-maintenance-guide",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 151
+    },
+    {
+      "url": "https://www.predictaf.com/resources/apartment-building-maintenance-checklist",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/apartment-building-maintenance-checklist",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 146
+    },
+    {
+      "url": "https://www.predictaf.com/resources/cmms-for-property-managers",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/cmms-for-property-managers",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 149
+    },
+    {
+      "url": "https://www.predictaf.com/resources/hvac-maintenance-schedule",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/hvac-maintenance-schedule",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 149
+    },
+    {
+      "url": "https://www.predictaf.com/resources/building-asset-inventory",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/building-asset-inventory",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 153
+    },
+    {
+      "url": "https://www.predictaf.com/resources/reactive-preventive-predictive-maintenance",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/reactive-preventive-predictive-maintenance",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 145
+    },
+    {
+      "url": "https://www.predictaf.com/resources/capital-planning-guide",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/capital-planning-guide",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 148
+    },
+    {
+      "url": "https://www.predictaf.com/resources/predictaf-vs-spreadsheets",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/predictaf-vs-spreadsheets",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 148
+    },
+    {
+      "url": "https://www.predictaf.com/resources/predictaf-vs-property-management-software",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/predictaf-vs-property-management-software",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 143
+    },
+    {
+      "url": "https://www.predictaf.com/resources/inspection-work-orders",
+      "userAgent": "Googlebot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/inspection-work-orders",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 145
+    },
+    {
+      "url": "https://www.predictaf.com/",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 165
+    },
+    {
+      "url": "https://www.predictaf.com/pilot",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/pilot",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 155
+    },
+    {
+      "url": "https://www.predictaf.com/explore-demo",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/explore-demo",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 149
+    },
+    {
+      "url": "https://www.predictaf.com/resources",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 111
+    },
+    {
+      "url": "https://www.predictaf.com/support",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/support",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 113
+    },
+    {
+      "url": "https://www.predictaf.com/quickstart",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/quickstart",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 119
+    },
+    {
+      "url": "https://www.predictaf.com/privacy",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/privacy",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 112
+    },
+    {
+      "url": "https://www.predictaf.com/careers",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/careers",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 74
+    },
+    {
+      "url": "https://www.predictaf.com/resources/preventive-maintenance-guide",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/preventive-maintenance-guide",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 151
+    },
+    {
+      "url": "https://www.predictaf.com/resources/apartment-building-maintenance-checklist",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/apartment-building-maintenance-checklist",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 146
+    },
+    {
+      "url": "https://www.predictaf.com/resources/cmms-for-property-managers",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/cmms-for-property-managers",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 149
+    },
+    {
+      "url": "https://www.predictaf.com/resources/hvac-maintenance-schedule",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/hvac-maintenance-schedule",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 149
+    },
+    {
+      "url": "https://www.predictaf.com/resources/building-asset-inventory",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/building-asset-inventory",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 153
+    },
+    {
+      "url": "https://www.predictaf.com/resources/reactive-preventive-predictive-maintenance",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/reactive-preventive-predictive-maintenance",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 145
+    },
+    {
+      "url": "https://www.predictaf.com/resources/capital-planning-guide",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/capital-planning-guide",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 148
+    },
+    {
+      "url": "https://www.predictaf.com/resources/predictaf-vs-spreadsheets",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/predictaf-vs-spreadsheets",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 148
+    },
+    {
+      "url": "https://www.predictaf.com/resources/predictaf-vs-property-management-software",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/predictaf-vs-property-management-software",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 143
+    },
+    {
+      "url": "https://www.predictaf.com/resources/inspection-work-orders",
+      "userAgent": "Bingbot",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/resources/inspection-work-orders",
+      "robotsMeta": [
+        "index, follow, max-image-preview:large"
+      ],
+      "xRobotsTag": [],
+      "passed": true,
+      "descriptionLength": 145
+    }
+  ],
+  "allPassed": true,
+  "limitation": "HTTP checks with crawler user agents verify technical accessibility; they do not prove actual crawler visits or index inclusion. Use console live URL tests for provider-side eligibility.",
+  "deployedSourceCommit": "b640f39"
+}
