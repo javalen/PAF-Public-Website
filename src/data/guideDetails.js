@@ -26,6 +26,7 @@ export const guideSources = {
 
 export const guideDetails = {
   'preventive-maintenance-guide': {
+    searchTitle: 'Preventive Maintenance Software for Apartments',
     exampleTitle: 'A recurring task that survives a staff change',
     example: 'A manager inherits a pool pump listed in a spreadsheet as “serviced.” A more useful record identifies the pump, links its manual, names the service provider, and records the work completed and next task due. If a new manager takes over, they can follow the record without guessing what “serviced” meant.',
     checklistTitle: 'Checklist: set up the first recurring task',
@@ -34,6 +35,7 @@ export const guideDetails = {
     sources: ['doe'],
   },
   'apartment-building-maintenance-checklist': {
+    searchTitle: 'Apartment Building Maintenance Checklist',
     exampleTitle: 'A stain becomes a tracked follow-up',
     example: 'During a common-area walkthrough, a team member notices a ceiling stain. The record identifies the exact location, observation date, photograph, and assigned follow-up. A qualified provider investigates the source. Closing the task includes the findings and corrective work, while unresolved conditions remain visible for another review.',
     checklistTitle: 'Checklist: prepare a property walkthrough',
@@ -42,6 +44,7 @@ export const guideDetails = {
     sources: ['epa'],
   },
   'cmms-for-property-managers': {
+    searchTitle: 'How to Choose CMMS Software for Property Managers',
     exampleTitle: 'Use the same scenario in every vendor demonstration',
     example: 'Give each vendor a fictional air-handling unit and a sample inspection finding. Ask your maintenance lead to follow the finding into assignment, completion, and asset history. Record which steps were demonstrated, which need configuration, and which remain unconfirmed. This produces a useful comparison without assuming that every product supports the same workflow.',
     checklistTitle: 'Checklist: run a workflow-based evaluation',
@@ -50,6 +53,7 @@ export const guideDetails = {
     sources: ['cmms'],
   },
   'hvac-maintenance-schedule': {
+    searchTitle: 'Commercial HVAC Maintenance Schedules',
     exampleTitle: 'Two units may need different schedules',
     example: 'A property has one unit serving a frequently occupied common room and another serving a lightly used space. Rather than copy one generic schedule, the team gathers each manual, operating context, and service history for its HVAC provider. The agreed tasks and intervals are recorded per asset, with a review when operating conditions change.',
     checklistTitle: 'Checklist: review an HVAC maintenance schedule',
@@ -58,6 +62,7 @@ export const guideDetails = {
     sources: ['doe', 'epa'],
   },
   'building-asset-inventory': {
+    searchTitle: 'Building Asset Inventory: What to Include',
     exampleTitle: 'An asset record with a useful unknown',
     example: 'The team can read a pump’s model and serial number but cannot verify its installation date. Record the date as unknown and assign a document search rather than inventing an age. Attach the nameplate photo and service report. If a later invoice establishes the date, record the evidence and when the inventory was corrected.',
     checklistTitle: 'Checklist: make an asset record usable',
@@ -66,6 +71,7 @@ export const guideDetails = {
     sources: ['cmms', 'cai'],
   },
   'reactive-preventive-predictive-maintenance': {
+    searchTitle: 'Reactive vs Preventive vs Predictive Maintenance',
     exampleTitle: 'Match the method to the decision',
     example: 'Replacing a failed decorative lamp is reactive work. Scheduling a manufacturer-specified service task is preventive work. Having a qualified specialist interpret a changing condition measurement can support a condition-based intervention. These are illustrative approaches, not claims that every asset needs sensors or that Predictaf automatically predicts a failure.',
     checklistTitle: 'Checklist: choose an approach for one asset',
@@ -74,6 +80,7 @@ export const guideDetails = {
     sources: ['doe'],
   },
   'capital-planning-guide': {
+    searchTitle: 'HOA Capital Reserve Planning Guide',
     exampleTitle: 'Prepare a roof assumption for board review',
     example: 'A board receives a roof repair report while preparing its next budget. Instead of changing the replacement year immediately, the manager gathers the existing reserve assumption, inspection evidence, project scope, and available cost information. The reserve provider reviews the inputs. The board records which assumptions changed, why, and which questions still need an answer.',
     checklistTitle: 'Checklist: assemble the reserve-planning review pack',
@@ -82,6 +89,7 @@ export const guideDetails = {
     sources: ['cai'],
   },
   'predictaf-vs-spreadsheets': {
+    searchTitle: 'Predictaf vs Spreadsheets for Property Maintenance',
     exampleTitle: 'Try a small migration before replacing every file',
     example: 'A team keeps separate files for assets, contractor visits, and board questions. Select a few assets and map the related entries into one trial workflow. Compare whether another team member can find the last repair, the next task, and the supporting document. Keep the original files available until the team validates the new record.',
     checklistTitle: 'Checklist: assess the transition',
@@ -90,6 +98,7 @@ export const guideDetails = {
     sources: ['cmms'],
   },
   'predictaf-vs-property-management-software': {
+    searchTitle: 'Predictaf vs Property Management Software',
     exampleTitle: 'Define the handoff between two systems',
     example: 'A community receives a maintenance request through its resident platform. Before adopting another tool, the manager decides where the original request stays, where the equipment work is recorded, and who updates the requester. Test the handoff and any export or integration separately. An agreed process is necessary even when both products offer work orders.',
     checklistTitle: 'Checklist: separate ownership and overlap',
@@ -98,6 +107,7 @@ export const guideDetails = {
     sources: ['cmms'],
   },
   'inspection-work-orders': {
+    searchTitle: 'Turn Building Inspections into Work Orders',
     exampleTitle: 'Close the finding, not just the work order',
     example: 'An inspection records recurring water near a common-area doorway. The work order includes the location, observation, and photographs so the assigned provider can investigate. Completion records describe what was found and changed. If the observation recurs, link the new finding to the previous work instead of losing the history in another disconnected task.',
     checklistTitle: 'Checklist: hand a finding to the next person',

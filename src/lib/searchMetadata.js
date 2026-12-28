@@ -26,7 +26,7 @@ export function getSearchMetadata(pathname) {
     '/register': { title: 'Start a Free Trial | Predictaf', description: 'Register your organization to get started with Predictaf.' },
     '/pages/logos': { title: 'Brand Assets | Predictaf', description: 'Predictaf brand assets.' },
   }[path] || (path.startsWith('/pricing/quote/') ? { title: 'Pricing Quote | Predictaf', description: 'Review your Predictaf pricing quote.' } : path.startsWith('/news-letter') ? { title: 'Newsletter | Predictaf', description: 'Read the Predictaf newsletter.' } : path === '/social' || path.startsWith('/social/') || path === '/linkedin' ? { title: 'Connect with Predictaf', description: 'Visit Predictaf on social media.' } : null);
-  const page = article ? { title: article.title + ' | Predictaf', description: article.metaDescription || article.answer } : publicPages[path] || utility;
+  const page = article ? { title: (guideDetails[article.slug]?.searchTitle || article.title) + ' | Predictaf', description: article.metaDescription || article.answer } : publicPages[path] || utility;
   const noindex = !publicPages[path] && !article;
   const url = SITE + path;
   const title = page?.title || 'Page Not Found | Predictaf';

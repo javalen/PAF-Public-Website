@@ -75,6 +75,10 @@ test('every guide renders its own example, checklist, cited sources and product 
       assert.ok(html.includes(escapeHtml(source.context)));
     }
     const schema = getSearchMetadata('/resources/' + article.slug).schema;
+    const title = getSearchMetadata('/resources/' + article.slug).title;
+    assert.equal(title, details.searchTitle + ' | Predictaf');
+    assert.ok(title.length < 70, article.slug + ' concise title');
+    assert.ok(html.includes('<h1>' + escapeHtml(article.title) + '</h1>'), article.slug + ' full visible heading retained');
     assert.equal(schema.dateModified, GUIDE_UPDATED_ON);
     assert.deepEqual(schema.citation, details.sources.map(key => guideSources[key].url));
     assert.ok(html.includes('<time datetime="' + GUIDE_UPDATED_ON + '">'));
