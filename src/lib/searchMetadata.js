@@ -1,5 +1,6 @@
 import { SITE, resources } from '../data/resources.js';
 import { solutions } from '../data/solutions.js';
+import { guideDetails, guideSources, GUIDE_UPDATED_ON } from '../data/guideDetails.js';
 
 export const publicPages = {
   ...Object.fromEntries(Object.entries(solutions).map(([path, page]) => [path, { title: page.title, description: page.description }])),
@@ -35,7 +36,14 @@ export function getSearchMetadata(pathname) {
     '@type': article ? 'Article' : path === '/resources' ? 'CollectionPage' : 'WebPage',
     '@id': url + '#page', url, name: title, description,
     isPartOf: { '@id': SITE + '/#website' },
-    ...(article ? { headline: article.title, mainEntityOfPage: url, author: { '@id': SITE + '/#organization' }, publisher: { '@id': SITE + '/#organization' } } : {}),
+    ...(article ? {
+      headline: article.title, mainEntityOfPage: url,
+      author: { '@id': SITE + '/#organization' }, publisher: { '@id': SITE + '/#organization' },
+      ...(guideDetails[article.slug] ? {
+        dateModified: GUIDE_UPDATED_ON,
+        citation: guideDetails[article.slug].sources.map(key => guideSources[key].url),
+      } : {}),
+    } : {}),
   };
   const breadcrumbs = path === '/' || noindex ? null : {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',

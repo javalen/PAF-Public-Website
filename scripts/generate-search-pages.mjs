@@ -3,6 +3,7 @@ import { build } from 'vite';
 import { createRenderHostingConfig } from './render-routing.mjs';
 import react from '@vitejs/plugin-react';
 import { SITE } from '../src/data/resources.js';
+import { guideDetails, GUIDE_UPDATED_ON } from '../src/data/guideDetails.js';
 import { escapeHtml } from '../src/lib/resourceHtml.js';
 import { getSearchMetadata, indexablePaths } from '../src/lib/searchMetadata.js';
 
@@ -65,7 +66,7 @@ for (const path of ['/login', '/register', '/pages/logos']) {
   fs.writeFileSync(dir + '/index.html', pageHtml(path, ''));
 }
 fs.writeFileSync('dist/404.html', pageHtml('/not-found', '<main><h1>Page not found</h1><p><a href="/">Predictaf home</a> · <a href="/resources">Browse resources</a></p></main>'));
-fs.writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + indexablePaths.map(path => '<url><loc>' + escapeHtml(SITE + path) + '</loc></url>').join('') + '</urlset>');
+fs.writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + indexablePaths.map(path => '<url><loc>' + escapeHtml(SITE + path) + '</loc>' + (path.startsWith('/resources/') && guideDetails[path.slice('/resources/'.length)] ? '<lastmod>' + GUIDE_UPDATED_ON + '</lastmod>' : '') + '</url>').join('') + '</urlset>');
 console.log(`Generated ${indexablePaths.length} public HTML pages, utility shells, 404, SPA fallback, and sitemap.`);
 
 fs.mkdirSync('deployment', { recursive: true });

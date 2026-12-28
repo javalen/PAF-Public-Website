@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import { getSearchMetadata, indexablePaths } from '../src/lib/searchMetadata.js';
 import { resources } from '../src/data/resources.js';
 import { solutions } from '../src/data/solutions.js';
+import { guideDetails, guideSources, GUIDE_UPDATED_ON } from '../src/data/guideDetails.js';
+import { escapeHtml, resourceHtml } from '../src/lib/resourceHtml.js';
 import { getAcquisition, trackAiReferral, trackConfirmedConversion } from '../src/lib/aiReferrals.js';
 
 test('every sitemap page contains its own content, canonical, metadata and valid JSON-LD without JavaScript', () => {
@@ -49,6 +51,38 @@ test('utility, unknown and dynamic routes are excluded from indexing; trailing s
   for (const path of ['/login', '/register', '/pages/logos', '/pricing/quote/private-id', '/news-letter/view/example', '/missing', '/resources/missing']) assert.equal(getSearchMetadata(path).noindex, true, path);
   assert.deepEqual(getSearchMetadata('/pilot/'), getSearchMetadata('/pilot'));
   for (const file of ['dist/spa.html', 'dist/404.html', 'dist/register/index.html', 'dist/login/index.html']) assert.ok(fs.readFileSync(file, 'utf8').includes('noindex, follow'), file);
+});
+
+test('every guide renders its own example, checklist, cited sources and product links before JavaScript', () => {
+  assert.deepEqual(Object.keys(guideDetails).sort(), resources.map(article => article.slug).sort());
+  const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+  for (const article of resources) {
+    const details = guideDetails[article.slug];
+    const html = fs.readFileSync('dist/resources/' + article.slug + '/index.html', 'utf8');
+    assert.ok(html.includes(escapeHtml(details.example)));
+    assert.equal(details.checklist.length, 5);
+    for (const item of details.checklist) assert.ok(html.includes('<li>' + escapeHtml(item) + '</li>'), article.slug + ' checklist');
+    for (const anchor of ['practical-example', 'checklist', 'sources']) {
+      assert.ok(html.includes('id="' + anchor + '"'));
+      assert.ok(html.includes('href="#' + anchor + '"'));
+    }
+    for (const path of ['/hoa-maintenance', '/reserve-planning', '/explore-demo', '/pilot', '/#pricing', '/register']) assert.ok(html.includes('href="' + path + '"'), article.slug + ' destination ' + path);
+    for (const key of details.sources) {
+      const source = guideSources[key];
+      assert.ok(source, article.slug + ' valid citation');
+      assert.equal(new URL(source.url).protocol, 'https:');
+      assert.ok(html.includes('href="' + escapeHtml(source.url) + '"'));
+      assert.ok(html.includes(escapeHtml(source.context)));
+    }
+    const schema = getSearchMetadata('/resources/' + article.slug).schema;
+    assert.equal(schema.dateModified, GUIDE_UPDATED_ON);
+    assert.deepEqual(schema.citation, details.sources.map(key => guideSources[key].url));
+    assert.ok(html.includes('<time datetime="' + GUIDE_UPDATED_ON + '">'));
+    assert.ok(sitemap.includes('<loc>https://www.predictaf.com/resources/' + article.slug + '</loc><lastmod>' + GUIDE_UPDATED_ON + '</lastmod>'));
+  }
+  const html = resourceHtml({ ...resources[0], title: '<script>test</script>' });
+  assert.ok(html.includes('&lt;script&gt;test&lt;/script&gt;'));
+  assert.ok(!html.includes('<script>test</script>'));
 });
 
 test('solution pages expose their workflows, guide links and existing conversion destinations in initial HTML', () => {
