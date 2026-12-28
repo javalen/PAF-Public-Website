@@ -1,0 +1,60 @@
+{
+  "verifiedAt": "2026-12-28T22:07:56.069Z",
+  "commit": "8af1dee85917a9c35854da50ae5d91c653c75149",
+  "checks": [
+    {
+      "path": "/multifamily-cmms",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/multifamily-cmms",
+      "schema": true,
+      "conversionLinks": true
+    },
+    {
+      "path": "/multifamily-cmms/",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/multifamily-cmms",
+      "schema": true,
+      "conversionLinks": true
+    },
+    {
+      "path": "/resources/cmms-for-property-managers",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/preventive-maintenance-guide",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/apartment-building-maintenance-checklist",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/building-asset-inventory",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/inspection-work-orders",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/predictaf-vs-property-management-software",
+      "reciprocalLink": true
+    }
+  ],
+  "sitemapPages": 22,
+  "nestedMissingStatus": 404,
+  "homeDiscoveryLink": true,
+  "hostingChecksPassed": 31,
+  "localRegressionTestsPassed": 11,
+  "browser": {
+    "desktop": true,
+    "mobileInnerWidth": 390,
+    "mobileClientWidth": 375,
+    "mobileScrollWidth": 375,
+    "consoleErrors": 0,
+    "demoForm": true,
+    "pricingContactStep": true,
+    "trialForm": true,
+    "productionFormsSubmitted": false
+  }
+}
