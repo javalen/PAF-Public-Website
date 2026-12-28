@@ -1,0 +1,66 @@
+{
+  "verifiedAt": "2026-12-28T20:10:28.009Z",
+  "deployedCommit": "ff136aa",
+  "results": [
+    {
+      "url": "https://www.predictaf.com/resources/preventive-maintenance-guide",
+      "status": 200,
+      "title": "Preventive Maintenance Software for Apartments | Predictaf",
+      "length": 58
+    },
+    {
+      "url": "https://www.predictaf.com/resources/apartment-building-maintenance-checklist",
+      "status": 200,
+      "title": "Apartment Building Maintenance Checklist | Predictaf",
+      "length": 52
+    },
+    {
+      "url": "https://www.predictaf.com/resources/cmms-for-property-managers",
+      "status": 200,
+      "title": "How to Choose CMMS Software for Property Managers | Predictaf",
+      "length": 61
+    },
+    {
+      "url": "https://www.predictaf.com/resources/hvac-maintenance-schedule",
+      "status": 200,
+      "title": "Commercial HVAC Maintenance Schedules | Predictaf",
+      "length": 49
+    },
+    {
+      "url": "https://www.predictaf.com/resources/building-asset-inventory",
+      "status": 200,
+      "title": "Building Asset Inventory: What to Include | Predictaf",
+      "length": 53
+    },
+    {
+      "url": "https://www.predictaf.com/resources/reactive-preventive-predictive-maintenance",
+      "status": 200,
+      "title": "Reactive vs Preventive vs Predictive Maintenance | Predictaf",
+      "length": 60
+    },
+    {
+      "url": "https://www.predictaf.com/resources/capital-planning-guide",
+      "status": 200,
+      "title": "HOA Capital Reserve Planning Guide | Predictaf",
+      "length": 46
+    },
+    {
+      "url": "https://www.predictaf.com/resources/predictaf-vs-spreadsheets",
+      "status": 200,
+      "title": "Predictaf vs Spreadsheets for Property Maintenance | Predictaf",
+      "length": 62
+    },
+    {
+      "url": "https://www.predictaf.com/resources/predictaf-vs-property-management-software",
+      "status": 200,
+      "title": "Predictaf vs Property Management Software | Predictaf",
+      "length": 53
+    },
+    {
+      "url": "https://www.predictaf.com/resources/inspection-work-orders",
+      "status": 200,
+      "title": "Turn Building Inspections into Work Orders | Predictaf",
+      "length": 54
+    }
+  ]
+}
