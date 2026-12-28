@@ -108,7 +108,8 @@ test('solution pages expose their workflows, guide links and existing conversion
     assert.ok(home.includes('href="' + path + '"'), path + ' discoverable from home');
     assert.deepEqual(getSearchMetadata(path + '/'), getSearchMetadata(path));
     for (const [heading] of page.steps) assert.ok(html.includes(heading), heading);
-    for (const destination of ['/explore-demo', '/pilot', '/#pricing', '/register', page.related]) assert.ok(html.includes('href="' + destination + '"'), destination);
+    for (const destination of ['/explore-demo', ...(page.showPilot === false ? [] : ['/pilot']), '/#pricing', '/register', page.related]) assert.ok(html.includes('href="' + destination + '"'), destination);
+    assert.equal(getSearchMetadata(path).breadcrumbs.itemListElement.at(-1).name, page.breadcrumbLabel);
     for (const slug of page.guides) {
       assert.ok(resources.some(item => item.slug === slug), slug + ' valid guide');
       assert.ok(html.includes('href="/resources/' + slug + '"'), slug);

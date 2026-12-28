@@ -52,6 +52,16 @@
     },
     {
       "type": "rewrite",
+      "source": "/multifamily-cmms",
+      "destination": "/multifamily-cmms/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/multifamily-cmms/",
+      "destination": "/multifamily-cmms/index.html"
+    },
+    {
+      "type": "rewrite",
       "source": "/about",
       "destination": "/about/index.html"
     },

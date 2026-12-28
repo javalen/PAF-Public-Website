@@ -743,6 +743,7 @@ function SiteFooter() {
           <Link to="/support">Support</Link>
           <Link to="/resources">Maintenance resources</Link>
           <Link to="/hoa-maintenance">HOA maintenance</Link>
+          <Link to="/multifamily-cmms">Multifamily CMMS</Link>
           <Link to="/reserve-planning">Reserve planning</Link>
           <Link to="/privacy">Privacy</Link>
           <a href="https://www.youtube.com/@PredictiveAF" target="_blank" rel="noreferrer">YouTube</a>

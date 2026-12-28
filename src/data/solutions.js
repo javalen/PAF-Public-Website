@@ -1,5 +1,6 @@
 export const solutions = {
   '/hoa-maintenance': {
+    breadcrumbLabel: 'HOA maintenance',
     title: 'HOA Maintenance Software | Predictaf',
     description: 'Organize HOA assets, preventive maintenance, inspections, and work requests in Predictaf. Connect everyday community operations with reserve planning.',
     eyebrow: 'For HOA boards and community managers',
@@ -25,6 +26,7 @@ export const solutions = {
     relatedLabel: 'See how maintenance evidence supports reserve planning',
   },
   '/reserve-planning': {
+    breadcrumbLabel: 'Reserve planning',
     title: 'Reserve Planning & Maintenance Intelligence | Predictaf',
     description: 'Connect asset condition, maintenance history, and inspections with system-level and facility-level Reserve Studies for clearer capital planning in Predictaf.',
     eyebrow: 'Maintenance evidence meets capital planning',
@@ -48,5 +50,34 @@ export const solutions = {
     guides: ['capital-planning-guide', 'building-asset-inventory', 'reactive-preventive-predictive-maintenance', 'inspection-work-orders'],
     related: '/hoa-maintenance',
     relatedLabel: 'Explore the HOA maintenance workflow',
+  },
+  '/multifamily-cmms': {
+    breadcrumbLabel: 'Multifamily CMMS',
+    title: 'Multifamily CMMS Software for Property Teams | Predictaf',
+    description: 'Connect apartment building assets, preventive maintenance, inspections, and work orders in Predictaf, with service history that supports capital planning.',
+    eyebrow: 'For multifamily property and maintenance teams',
+    heading: 'Give apartment maintenance a record your whole team can use.',
+    intro: 'Predictaf is a computerized maintenance management system (CMMS) for teams responsible for multifamily building assets. Connect equipment records, recurring maintenance, inspections, and work orders so property managers and field teams can follow the same service history—and bring that evidence into capital planning.',
+    primary: ['Explore the multifamily workflow', '/explore-demo'],
+    showPilot: false,
+    workflowHeading: 'Keep the asset, the work, and the next decision connected',
+    steps: [
+      ['Organize assets by property and location', 'Identify the equipment and building systems your team maintains. Keep manuals, warranties, documents, and service records with the asset, so someone covering another property can find the right context.'],
+      ['Plan recurring work around real equipment', 'Connect preventive maintenance to the asset it serves. Use equipment instructions and qualified advice to define the work, assign responsibility, and review what is due or overdue.'],
+      ['Carry inspection findings through to completion', 'Record the asset or location, observations, and supporting evidence. Give the assigned team the context for corrective work, then retain the completion record and any unresolved follow-up.'],
+      ['Bring repair history into replacement discussions', 'Review recurring faults and service findings alongside system-level and facility-level Reserve Studies. Use the history to identify timing, scope, and cost assumptions that need review by your team and appropriate professionals.'],
+    ],
+    exampleTitle: 'The next technician should not have to start from zero.',
+    example: 'A common-area air-handling unit has another comfort complaint after a recent service visit. The property manager connects the new observation to the unit and its earlier work record. The assigned technician can review what was checked and repaired, document the next findings, and leave a useful handoff. If repeated issues raise a replacement question, the same history supports a separate planning review.',
+    exampleNote: 'Illustrative workflow, not a customer result. Service history alone does not diagnose a fault, establish remaining useful life, or determine a replacement date.',
+    faqs: [
+      ['What should a multifamily CMMS help our team manage?', 'Evaluate how the system connects building assets, preventive maintenance, inspections, work orders, documents, and service history. Use a scenario from your own property to confirm the assignment, completion, and reporting workflows you need.'],
+      ['How does Predictaf fit alongside resident, leasing, or accounting software?', 'Predictaf focuses on physical assets, maintenance operations, and reserve intelligence. Agree on which system owns each record and confirm any integration or export you require. Do not assume a connection to an existing property management platform without checking the supported workflow.'],
+      ['How do maintenance records support capital planning?', 'Inspection findings and completed repairs provide context for reviewing a system’s condition and replacement assumptions. Predictaf connects that evidence to system-level and facility-level Reserve Studies. People review the technical assumptions, priorities, and funding decisions.'],
+      ['What should we bring to a demo or trial?', 'Choose a small set of representative assets, a recurring maintenance task, and an inspection finding that needs follow-up. Ask your property manager and maintenance lead to walk through the handoff, then confirm permissions, exports, setup effort, and pricing for your needs.'],
+    ],
+    guides: ['cmms-for-property-managers', 'preventive-maintenance-guide', 'apartment-building-maintenance-checklist', 'building-asset-inventory', 'inspection-work-orders', 'predictaf-vs-property-management-software'],
+    related: '/reserve-planning',
+    relatedLabel: 'See how asset history supports reserve planning',
   },
 };

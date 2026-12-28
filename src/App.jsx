@@ -43,6 +43,7 @@ function App() {
       { path: "/about", element: <About /> },
       { path: "/hoa-maintenance", element: <Solution /> },
       { path: "/reserve-planning", element: <Solution /> },
+      { path: "/multifamily-cmms", element: <Solution /> },
       { path: "/resources", element: <Resources /> },
       { path: "/resources/:slug", element: <Resources /> },
       { path: "/quickstart", element: <QuickStart /> },

@@ -52,7 +52,7 @@ export function getSearchMetadata(pathname) {
     itemListElement: [
       { name: 'Home', item: SITE + '/' },
       ...(article ? [{ name: 'Resources', item: SITE + '/resources' }] : []),
-      { name: path === '/about' ? 'About' : article?.title || title.replace(' | Predictaf', ''), item: url },
+      { name: path === '/about' ? 'About' : solutions[path]?.breadcrumbLabel || article?.title || title.replace(' | Predictaf', ''), item: url },
     ].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
   };
   return { path, url, title, description, noindex, schema, breadcrumbs, ogType: article ? 'article' : 'website' };

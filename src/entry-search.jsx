@@ -24,6 +24,7 @@ export function render(path) {
           <Route path="/about" element={<About />} />
           <Route path="/hoa-maintenance" element={<Solution />} />
           <Route path="/reserve-planning" element={<Solution />} />
+          <Route path="/multifamily-cmms" element={<Solution />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/resources/:slug" element={<Resources />} />
           <Route path="/pilot" element={<Pilot />} />
