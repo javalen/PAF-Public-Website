@@ -1,5 +1,5 @@
 import { trackConfirmedConversion } from "../lib/aiReferrals.js";
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { submitPricingLead } from '../api/pricingLead';
 import './Pricing.css';
@@ -8,6 +8,8 @@ const priorities = ['Work orders', 'Preventive maintenance', 'Asset tracking', '
 const teamSizes = ['1–10','11–25','26–50','51+'];
 const initial = {interests:[],team_size:'',first_name:'',last_name:'',email:'',phone:'',company_name:'',company_size:'',region:'',role:'',notes:''};
 export function Pricing() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const [step,setStep] = useState(0);
   const [values,setValues] = useState(initial);
   const [error,setError] = useState('');
@@ -36,7 +38,7 @@ export function Pricing() {
           <p className="pricing-request-step">Step {step+1} of 3 · {['Your priorities','Your team','Contact details'][step]}</p>
           <progress max="3" value={step+1} aria-label="Request progress" />
           <h3 ref={heading} tabIndex={-1}>{['What would you like to improve?','How many maintenance team members do you have?','Where should we follow up?'][step]}</h3>
-          {step===0 && <fieldset><legend>Select all that apply</legend><div className="pricing-request-options">{priorities.map(priority=><label key={priority}><input type="checkbox" name="interests" value={priority} checked={values.interests.includes(priority)} onChange={event=>{setValues(previous=>({...previous,interests:event.target.checked?[...previous.interests,priority]:previous.interests.filter(item=>item!==priority)}));setError('');}} /><span>{priority}</span></label>)}</div></fieldset>}
+          {step===0 && <fieldset disabled={!ready || busy}><legend>Select all that apply</legend><div className="pricing-request-options">{priorities.map(priority=><label key={priority}><input type="checkbox" name="interests" value={priority} checked={values.interests.includes(priority)} onChange={event=>{const checked=event.target.checked;setValues(previous=>({...previous,interests:checked?[...previous.interests,priority]:previous.interests.filter(item=>item!==priority)}));setError('');}} /><span>{priority}</span></label>)}</div></fieldset>}
           {step===1 && <fieldset><legend>Choose your team size</legend><div className="pricing-request-options">{teamSizes.map(size=><label key={size}><input required type="radio" name="team_size" value={size} checked={values.team_size===size} onChange={update} /><span>{size} people</span></label>)}</div></fieldset>}
           {step===2 && <><div className="pricing-request-summary"><strong>Your request</strong><p>{values.interests.join(', ')} · {values.team_size} maintenance team members</p></div><div className="pricing-request-fields">
             <label>First name *<input required name="first_name" autoComplete="given-name" maxLength={80} value={values.first_name} onChange={update}/></label>
@@ -50,7 +52,7 @@ export function Pricing() {
             <label className="pricing-request-wide">Anything else we should know? (optional)<textarea name="notes" rows={3} maxLength={2000} value={values.notes} onChange={update}/></label>
           </div><p className="pricing-request-note">By submitting, you ask Predictaf to contact you about this pricing request. Read our <a href="/privacy">Privacy Policy</a>.</p></>}
           {error && <p className="pricing-request-error" role="alert">{error}</p>}
-          <div className="pricing-request-actions">{step>0 && <button type="button" disabled={busy} onClick={()=>move(step-1)}>Previous</button>}<button className="pricing-request-primary" type="submit" disabled={busy}>{busy?'Sending…':step===2?'Request pricing':'Next'}{!busy&&<ArrowRight aria-hidden="true" />}</button></div>
+          <div className="pricing-request-actions">{step>0 && <button type="button" disabled={busy} onClick={()=>move(step-1)}>Previous</button>}<button className="pricing-request-primary" type="submit" disabled={!ready || busy}>{busy?'Sending…':step===2?'Request pricing':'Next'}{!busy&&<ArrowRight aria-hidden="true" />}</button></div>
         </form>}
       </div>
     </div>
