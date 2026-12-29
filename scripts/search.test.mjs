@@ -6,6 +6,7 @@ import { resources } from '../src/data/resources.js';
 import { solutions } from '../src/data/solutions.js';
 import { inventoryTemplate, inventoryFields, inventoryFaqs } from '../src/data/assetInventory.js';
 import { maintenanceTemplate, maintenanceFields, maintenanceAreas, maintenanceFaqs } from '../src/data/maintenanceChecklist.js';
+import { inspectionWalkthrough, inspectionSteps, inspectionFaqs } from '../src/data/inspectionWalkthrough.js';
 import { guideDetails, guideSources, GUIDE_UPDATED_ON } from '../src/data/guideDetails.js';
 import { escapeHtml, resourceHtml } from '../src/lib/resourceHtml.js';
 import { getAcquisition, trackAiReferral, trackConfirmedConversion } from '../src/lib/aiReferrals.js';
@@ -174,6 +175,29 @@ test('maintenance checklist has a real workbook, review areas, sources and recip
   assert.equal(page.schema.mainEntity.encoding.contentUrl, 'https://www.predictaf.com' + maintenanceTemplate.download);
   assert.deepEqual(page.breadcrumbs.itemListElement.map(item => item.name), ['Home', 'Resources', 'Preventive maintenance checklist']);
   assert.deepEqual(page, getSearchMetadata(maintenanceTemplate.path + '/'));
+});
+
+test('inspection walkthrough exposes every handoff without JavaScript and connects guides, templates and conversion flows', () => {
+  const html = fs.readFileSync('dist' + inspectionWalkthrough.path + '/index.html', 'utf8');
+  for (const step of inspectionSteps) {
+    for (const value of [step.title, step.owner, step.action, step.product, step.handoff]) assert.ok(html.includes(escapeHtml(value)), step.id + ' complete workflow');
+    assert.ok(html.includes('id="step-' + step.id + '"'));
+  }
+  for (const [question, answer] of inspectionFaqs) {
+    assert.ok(html.includes(escapeHtml(question)));
+    assert.ok(html.includes(escapeHtml(answer)));
+  }
+  assert.ok(html.includes('rather than a live product screen'));
+  assert.ok(!html.includes('<form'));
+  for (const href of ['/explore-demo', '/register', inventoryTemplate.path, maintenanceTemplate.path, '/reserve-planning']) assert.ok(html.includes('href="' + href + '"'));
+  for (const slug of inspectionWalkthrough.guides) {
+    assert.ok(html.includes('href="/resources/' + slug + '"'));
+    assert.ok(fs.readFileSync('dist/resources/' + slug + '/index.html', 'utf8').includes('href="' + inspectionWalkthrough.path + '"'));
+  }
+  for (const p of ['/', '/resources', inventoryTemplate.path, maintenanceTemplate.path, ...Object.keys(solutions)]) assert.ok(fs.readFileSync('dist' + (p === '/' ? '' : p) + '/index.html', 'utf8').includes('href="' + inspectionWalkthrough.path + '"'), p + ' discovery');
+  const page = getSearchMetadata(inspectionWalkthrough.path);
+  assert.deepEqual(page.breadcrumbs.itemListElement.map(item => item.name), ['Home', 'Resources', 'Inspection to work order']);
+  assert.deepEqual(page, getSearchMetadata(inspectionWalkthrough.path + '/'));
 });
 
 test('acquisition persists into confirmed conversions without contact data; Bing is not labeled AI', () => {

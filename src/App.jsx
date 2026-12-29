@@ -12,6 +12,7 @@ const About = lazy(() => import("./pages/About"));
 const Solution = lazy(() => import("./pages/Solution"));
 const AssetInventoryTemplate = lazy(() => import("./pages/AssetInventoryTemplate"));
 const MaintenanceChecklist = lazy(() => import("./pages/MaintenanceChecklist"));
+const InspectionWalkthrough = lazy(() => import("./pages/InspectionWalkthrough"));
 const Register = lazy(() => import("./pages/Register"));
 const Login = lazy(() => import("./pages/Login"));
 const QuickStart = lazy(() => import("./pages/QuickStart"));
@@ -48,6 +49,7 @@ function App() {
       { path: "/multifamily-cmms", element: <Solution /> },
       { path: "/asset-inventory-template", element: <AssetInventoryTemplate /> },
       { path: "/multifamily-preventive-maintenance-checklist", element: <MaintenanceChecklist /> },
+      { path: "/inspection-to-work-order", element: <InspectionWalkthrough /> },
       { path: "/resources", element: <Resources /> },
       { path: "/resources/:slug", element: <Resources /> },
       { path: "/quickstart", element: <QuickStart /> },

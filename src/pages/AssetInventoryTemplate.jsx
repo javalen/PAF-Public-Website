@@ -32,6 +32,7 @@ export default function AssetInventoryTemplate() {
         <section><h2>Guides to help you put the inventory to work</h2><div className="resource-grid">{inventoryTemplate.guides.map(slug => resources.find(item => item.slug === slug)).map(guide => <a className="resource-card" key={guide.slug} href={'/resources/' + guide.slug}><h3>{guide.title}</h3><p>{guide.answer}</p><span>Read the guide →</span></a>)}</div></section>
         <aside className="resource-cta"><h2>Bring a few representative assets to your next step.</h2><p>Explore how Predictaf connects asset records with inspections, preventive maintenance, and work orders. Confirm setup and field mapping with the team before moving a full inventory.</p><div className="solution-actions"><a href={inventoryTemplate.download} download>Download the Excel template</a><a href="/explore-demo">Explore a demo →</a><a href="/register">Start a trial →</a></div></aside>
         <p><a href="/multifamily-preventive-maintenance-checklist">Plan work against your assets with the multifamily preventive maintenance checklist →</a></p>
+        <p><a href="/inspection-to-work-order">Follow an inspection finding through to reviewed work →</a></p>
       </div>
     </main>
     <footer className="resource-header"><a href="/">Predictaf home</a><a href="/about">About Predictaf</a><a href="/support">Support</a><a href="/privacy">Privacy</a></footer>

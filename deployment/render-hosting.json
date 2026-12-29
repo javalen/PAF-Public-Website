@@ -52,6 +52,16 @@
     },
     {
       "type": "rewrite",
+      "source": "/inspection-to-work-order",
+      "destination": "/inspection-to-work-order/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/inspection-to-work-order/",
+      "destination": "/inspection-to-work-order/index.html"
+    },
+    {
+      "type": "rewrite",
       "source": "/hoa-maintenance",
       "destination": "/hoa-maintenance/index.html"
     },

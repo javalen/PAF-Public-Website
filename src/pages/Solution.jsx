@@ -24,6 +24,7 @@ export default function Solution() {
         <section><h2>Build the foundation with these guides</h2><p><a href="/asset-inventory-template">Download the free building asset inventory template →</a></p><div className="resource-grid">{page.guides.map(slug => resources.find(item => item.slug === slug)).map(guide => <a className="resource-card" key={guide.slug} href={'/resources/' + guide.slug}><h3>{guide.title}</h3><p>{guide.answer}</p><span>Read the guide →</span></a>)}</div><p><a href={page.related}>{page.relatedLabel} →</a></p></section>
         <aside className="resource-cta"><h2>Choose your next step</h2><p>{page.showPilot === false ? 'Explore the product, discuss pricing, or start organizing your building assets.' : 'See the product, discuss your community, or start organizing your assets.'}</p><div className="solution-actions"><a href="/explore-demo">Explore a demo →</a>{page.showPilot !== false && <a href="/pilot">Discuss the pilot →</a>}<a href="/#pricing">Request pricing →</a><a href="/register">Start a trial →</a></div></aside>
         <p><a href="/multifamily-preventive-maintenance-checklist">Get the free multifamily preventive maintenance checklist →</a></p>
+        <p><a href="/inspection-to-work-order">See the inspection-to-work-order handoff →</a></p>
       </div>
     </main>
     <footer className="resource-header"><a href="/">Predictaf home</a><a href="/about">About Predictaf</a><a href="/support">Support</a><a href="/privacy">Privacy</a></footer>

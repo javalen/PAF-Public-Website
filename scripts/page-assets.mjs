@@ -4,6 +4,7 @@ const pages = {
   '/multifamily-cmms': 'Solution',
   '/asset-inventory-template': 'AssetInventoryTemplate',
   '/multifamily-preventive-maintenance-checklist': 'MaintenanceChecklist',
+  '/inspection-to-work-order': 'InspectionWalkthrough',
   '/support': 'Support', '/quickstart': 'QuickStart', '/privacy': 'Privacy',
   '/careers': 'Careers', '/register': 'Register', '/login': 'Login', '/pages/logos': 'Logos',
 };
