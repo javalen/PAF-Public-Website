@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-29",
+  "timezone": "America/Los_Angeles",
+  "source": "PageSpeed Insights web UI, mobile tab",
+  "conditions": {
+    "device": "Emulated Moto G Power",
+    "lighthouse": "13.9.0",
+    "browser": "HeadlessChromium 159.0.8154.58 with lr",
+    "network": "Slow 4G throttling",
+    "session": "Single page session, initial page load",
+    "collectionWindow": "09:01–09:04 PST",
+    "fieldData": "No Data on all four pages; no INP or field Core Web Vitals result",
+    "baseline": "No valid predeployment timing baseline; elapsed-time gains cannot be calculated",
+    "precision": "Metrics transcribed from displayed UI values; milliseconds for FCP/LCP/Speed Index, milliseconds for TBT, unitless CLS. UI rounds timings.",
+    "reportFormat": "Transcribed measurements and report links, not raw Lighthouse JSON"
+  },
+  "pages": [
+    {
+      "url": "https://www.predictaf.com/",
+      "includesPricing": true,
+      "runs": [
+        {"performance":93,"fcpMs":2600,"lcpMs":2600,"speedIndexMs":2600,"tbtMs":10,"cls":0,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com/6858f564dlhf88gq6ows81?form_factor=mobile"},
+        {"performance":91,"fcpMs":900,"lcpMs":900,"speedIndexMs":2500,"tbtMs":380,"cls":0,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com/j6gem0mlj7jhf3ep9mporv?form_factor=mobile"},
+        {"performance":100,"fcpMs":900,"lcpMs":900,"speedIndexMs":1300,"tbtMs":60,"cls":0,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com/1390a9jsw9ft1e45o1cvi0?form_factor=mobile"}
+      ],
+      "median": {"performance":93,"fcpMs":900,"lcpMs":900,"speedIndexMs":2500,"tbtMs":60,"cls":0}
+    },
+    {
+      "url": "https://www.predictaf.com/explore-demo",
+      "runs": [
+        {"performance":100,"fcpMs":900,"lcpMs":900,"speedIndexMs":1600,"tbtMs":0,"cls":0.032,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-explore-demo/jk3xb989doju5t694fir8v?form_factor=mobile"},
+        {"performance":100,"fcpMs":900,"lcpMs":900,"speedIndexMs":1000,"tbtMs":40,"cls":0.032,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-explore-demo/pccnccymnogxelrs2inh7c?form_factor=mobile"},
+        {"performance":100,"fcpMs":900,"lcpMs":900,"speedIndexMs":1000,"tbtMs":30,"cls":0.032,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-explore-demo/e2bvggltkl5czo4r5j3klx?form_factor=mobile"}
+      ],
+      "median": {"performance":100,"fcpMs":900,"lcpMs":900,"speedIndexMs":1000,"tbtMs":30,"cls":0.032}
+    },
+    {
+      "url": "https://www.predictaf.com/pilot",
+      "runs": [
+        {"performance":100,"fcpMs":900,"lcpMs":900,"speedIndexMs":1500,"tbtMs":70,"cls":0,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-pilot/azbg6ao0jkhymb65hj7n2j?form_factor=mobile"},
+        {"performance":100,"fcpMs":900,"lcpMs":900,"speedIndexMs":1000,"tbtMs":10,"cls":0.002,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-pilot/juilkarbh5xjld3ma5v3d2?form_factor=mobile"},
+        {"performance":99,"fcpMs":900,"lcpMs":900,"speedIndexMs":1400,"tbtMs":100,"cls":0.002,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-pilot/61p952plat1p2x64d1kwi8?form_factor=mobile"}
+      ],
+      "median": {"performance":100,"fcpMs":900,"lcpMs":900,"speedIndexMs":1400,"tbtMs":70,"cls":0.002}
+    },
+    {
+      "url": "https://www.predictaf.com/register",
+      "runs": [
+        {"performance":82,"fcpMs":900,"lcpMs":4000,"speedIndexMs":1600,"tbtMs":270,"cls":0,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-register/v370gznx1qu8fbq23ba9z1?form_factor=mobile"},
+        {"performance":89,"fcpMs":900,"lcpMs":3800,"speedIndexMs":900,"tbtMs":60,"cls":0,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-register/fnzoucuxkm2qsb0cardt4v?form_factor=mobile"},
+        {"performance":88,"fcpMs":900,"lcpMs":3800,"speedIndexMs":1000,"tbtMs":100,"cls":0,"report":"https://pagespeed.web.dev/analysis/https-www-predictaf-com-register/a2kh9zj1504e25lgb2dmiv?form_factor=mobile"}
+      ],
+      "median": {"performance":88,"fcpMs":900,"lcpMs":3800,"speedIndexMs":1000,"tbtMs":100,"cls":0}
+    }
+  ],
+  "interactionChecks": {
+    "viewportOverride": {"width":390,"height":844,"resetAfterCheck":true},
+    "pricing": "Priorities → team size → contact details; Previous and Next retain Work orders and 1–10 team members. Contact step reached again at mobile size. No submission.",
+    "horizontalOverflow": "None observed: home/pricing, demo, pilot clientWidth/scrollWidth 375/375; trial 390/390",
+    "trial": "Sign Up for Free and initial fields render; Continue remains disabled without details; no account created",
+    "sampledTrialConsoleErrors": 0,
+    "businessSubmissions": 0
+  }
+}

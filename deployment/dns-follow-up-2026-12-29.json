@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-29T17:09:24.1326759Z",
+  "results": [
+    {
+      "url": "https://dns.google/resolve?name=www.predictaf.com&type=A",
+      "response": {
+        "Status": 0,
+        "TC": false,
+        "RD": true,
+        "RA": true,
+        "AD": false,
+        "CD": false,
+        "Question": [
+          {
+            "name": "www.predictaf.com.",
+            "type": 1
+          }
+        ],
+        "Answer": [
+          {
+            "name": "www.predictaf.com.",
+            "type": 5,
+            "TTL": 7200,
+            "data": "pafpublic.onrender.com."
+          },
+          {
+            "name": "pafpublic.onrender.com.",
+            "type": 5,
+            "TTL": 300,
+            "data": "gcp-us-west1-1.origin.onrender.com."
+          },
+          {
+            "name": "gcp-us-west1-1.origin.onrender.com.",
+            "type": 5,
+            "TTL": 300,
+            "data": "gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net."
+          },
+          {
+            "name": "gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net.",
+            "type": 1,
+            "TTL": 300,
+            "data": "216.24.57.16"
+          },
+          {
+            "name": "gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net.",
+            "type": 1,
+            "TTL": 300,
+            "data": "216.24.57.18"
+          }
+        ],
+        "Comment": "Response from 2803:f800:52:1:e69e:46f0:ac40:28fd."
+      }
+    },
+    {
+      "url": "https://cloudflare-dns.com/dns-query?name=www.predictaf.com&type=A",
+      "response": {
+        "Status": 0,
+        "TC": false,
+        "RD": true,
+        "RA": true,
+        "AD": false,
+        "CD": false,
+        "Question": [
+          {
+            "name": "www.predictaf.com",
+            "type": 1
+          }
+        ],
+        "Answer": [
+          {
+            "name": "www.predictaf.com",
+            "type": 5,
+            "TTL": 7200,
+            "data": "pafpublic.onrender.com."
+          },
+          {
+            "name": "pafpublic.onrender.com",
+            "type": 5,
+            "TTL": 300,
+            "data": "gcp-us-west1-1.origin.onrender.com."
+          },
+          {
+            "name": "gcp-us-west1-1.origin.onrender.com",
+            "type": 5,
+            "TTL": 300,
+            "data": "gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net."
+          },
+          {
+            "name": "gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net",
+            "type": 1,
+            "TTL": 300,
+            "data": "216.24.57.16"
+          },
+          {
+            "name": "gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net",
+            "type": 1,
+            "TTL": 300,
+            "data": "216.24.57.18"
+          }
+        ]
+      }
+    }
+  ]
+}
