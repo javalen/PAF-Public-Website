@@ -42,6 +42,16 @@
     },
     {
       "type": "rewrite",
+      "source": "/multifamily-preventive-maintenance-checklist",
+      "destination": "/multifamily-preventive-maintenance-checklist/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/multifamily-preventive-maintenance-checklist/",
+      "destination": "/multifamily-preventive-maintenance-checklist/index.html"
+    },
+    {
+      "type": "rewrite",
       "source": "/hoa-maintenance",
       "destination": "/hoa-maintenance/index.html"
     },

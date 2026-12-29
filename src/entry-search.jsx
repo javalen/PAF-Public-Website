@@ -7,6 +7,7 @@ import Resources from './pages/Resources';
 import About from './pages/About';
 import Solution from './pages/Solution';
 import AssetInventoryTemplate from './pages/AssetInventoryTemplate';
+import MaintenanceChecklist from './pages/MaintenanceChecklist';
 import Pilot from './pages/Pilot';
 import ExploreDemo from './pages/ExploreDemo';
 import Support from './pages/Support';
@@ -27,6 +28,7 @@ export function render(path) {
           <Route path="/reserve-planning" element={<Solution />} />
           <Route path="/multifamily-cmms" element={<Solution />} />
           <Route path="/asset-inventory-template" element={<AssetInventoryTemplate />} />
+          <Route path="/multifamily-preventive-maintenance-checklist" element={<MaintenanceChecklist />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/resources/:slug" element={<Resources />} />
           <Route path="/pilot" element={<Pilot />} />

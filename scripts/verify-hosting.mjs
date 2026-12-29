@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { Buffer } from 'node:buffer';
 import process from 'node:process';
 import { inventoryTemplate } from '../src/data/assetInventory.js';
+import { maintenanceTemplate } from '../src/data/maintenanceChecklist.js';
 import { indexablePaths, getSearchMetadata } from '../src/lib/searchMetadata.js';
 
 const origin = 'https://www.predictaf.com';
@@ -37,12 +38,12 @@ for (const path of indexablePaths) {
   });
 }
 
-await check('asset inventory Excel download', async () => {
-  const response = await request(origin + inventoryTemplate.download);
+for (const template of [inventoryTemplate, maintenanceTemplate]) await check('Excel download ' + template.path, async () => {
+  const response = await request(origin + template.download);
   assert.equal(response.status, 200);
   assert.ok((response.headers.get('content-type') || '').includes('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'));
   const actual = Buffer.from(await response.arrayBuffer());
-  assert.ok(actual.equals(fs.readFileSync('public' + inventoryTemplate.download)), 'live workbook matches the verified source file');
+  assert.ok(actual.equals(fs.readFileSync('public' + template.download)), 'live workbook matches the verified source file');
 });
 
 for (const path of ['/missing-hosting-audit-page', '/resources/missing-hosting-audit-page', '/assets/missing-hosting-audit.js']) {

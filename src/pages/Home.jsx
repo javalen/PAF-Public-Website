@@ -743,6 +743,7 @@ function SiteFooter() {
           <Link to="/support">Support</Link>
           <Link to="/resources">Maintenance resources</Link>
           <Link to="/asset-inventory-template">Asset inventory template</Link>
+          <Link to="/multifamily-preventive-maintenance-checklist">Preventive maintenance checklist</Link>
           <Link to="/hoa-maintenance">HOA maintenance</Link>
           <Link to="/multifamily-cmms">Multifamily CMMS</Link>
           <Link to="/reserve-planning">Reserve planning</Link>

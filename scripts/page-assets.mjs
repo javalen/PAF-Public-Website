@@ -3,6 +3,7 @@ const pages = {
   '/about': 'About', '/hoa-maintenance': 'Solution', '/reserve-planning': 'Solution',
   '/multifamily-cmms': 'Solution',
   '/asset-inventory-template': 'AssetInventoryTemplate',
+  '/multifamily-preventive-maintenance-checklist': 'MaintenanceChecklist',
   '/support': 'Support', '/quickstart': 'QuickStart', '/privacy': 'Privacy',
   '/careers': 'Careers', '/register': 'Register', '/login': 'Login', '/pages/logos': 'Logos',
 };
