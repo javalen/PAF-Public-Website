@@ -1,0 +1,98 @@
+{
+  "verifiedAt": "2026-12-29T00:43:56.098Z",
+  "commit": "5f359db0040dbf7dca513c5092acaf22b13f9548",
+  "renderDeploy": "dep-dcpg3keq1p3s73eg6gtg",
+  "checks": [
+    {
+      "path": "/asset-inventory-template",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/asset-inventory-template",
+      "structuredDownload": true
+    },
+    {
+      "path": "/asset-inventory-template/",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/asset-inventory-template",
+      "structuredDownload": true
+    },
+    {
+      "path": "/resources/building-asset-inventory",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/preventive-maintenance-guide",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/apartment-building-maintenance-checklist",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/inspection-work-orders",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/capital-planning-guide",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/",
+      "discoveryLink": true
+    },
+    {
+      "path": "/resources",
+      "discoveryLink": true
+    },
+    {
+      "path": "/hoa-maintenance",
+      "discoveryLink": true
+    },
+    {
+      "path": "/reserve-planning",
+      "discoveryLink": true
+    },
+    {
+      "path": "/multifamily-cmms",
+      "discoveryLink": true
+    }
+  ],
+  "sitemapPages": 23,
+  "hostingChecksPassed": 33,
+  "localRegressionTestsPassed": 12,
+  "download": {
+    "bytes": 13898,
+    "sha256": "09c5890641bbf5c044d691b21ca781a6f35b401aae447ef950275e6438e8b477",
+    "liveBytesMatch": true,
+    "browserDownloadMatches": true
+  },
+  "browser": {
+    "desktop": true,
+    "mobileInnerWidth": 390,
+    "mobileClientWidth": 375,
+    "mobileScrollWidth": 375,
+    "previewClientWidth": 325,
+    "previewScrollWidth": 760,
+    "previewKeyboardScrollLeft": 40,
+    "faqExpanded": true,
+    "consoleErrors": 0,
+    "demoForm": true,
+    "trialForm": true,
+    "productionFormsSubmitted": false
+  },
+  "workbook": {
+    "tabs": [
+      "Inventory",
+      "Example",
+      "Field guide",
+      "Start here"
+    ],
+    "fields": 24,
+    "blankRows": 10,
+    "fictionalExamples": 3,
+    "reopened": true,
+    "tableExtensionInMemory": true,
+    "renderedAllTabs": true,
+    "exportedXmlChecked": true,
+    "nativeExcelUI": "Unavailable: launch stalled"
+  }
+}

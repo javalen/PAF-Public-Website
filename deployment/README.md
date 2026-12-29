@@ -15,7 +15,7 @@ commits can use `[skip render]` to avoid unnecessary deployments.
 
 ## Page routing and 404s
 
-`render-hosting.json` records the main site's configuration and 60 live rewrite
+`render-hosting.json` records the main site's configuration and 62 live rewrite
 rules. The build regenerates this manifest from the shared page inventory. It
 is a deployment manifest, not a self-applying Render Blueprint: effective rules
 remain configured in Render's Redirects/Rewrites editor. Apply route additions
@@ -64,8 +64,9 @@ have issued certificates. No DNS is pointed at Mochahost's website endpoint.
 - `hosting-verification.json`: 27 main acceptance checks and 14 additional checks,
   including root redirects, slash variants, utility noindex, and custom 404 body.
 - `npm run verify:hosting`: repeat read-only live checks without submitting leads.
-- `npm run test:seo`: eleven local page, route, attribution, and performance regression tests.
+- `npm run test:seo`: twelve local page, route, attribution, template-download, and performance regression tests.
 - [Multifamily CMMS rollout](multifamily-cmms.md): new solution page and production verification.
+- [Asset inventory template](asset-inventory-template.md): public Excel download and page rollout.
 
 Production business forms were not submitted. This rollout verifies public
 routing and search metadata, not registration transactions or calendar bookings.
