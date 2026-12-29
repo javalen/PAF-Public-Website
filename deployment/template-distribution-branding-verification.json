@@ -1,0 +1,34 @@
+{
+  "verifiedAt": "2026-12-29T01:24:00.663Z",
+  "sourceCommit": "8a56439",
+  "downloads": [
+    {
+      "url": "https://www.predictaf.com/templates/predictaf-building-asset-inventory.xlsx",
+      "bytes": 25772,
+      "sha256": "af73a5148b8f54502fcec4b20437648b7bb7581de20271afc93694570a754153",
+      "liveBytesMatch": true,
+      "openingSheet": "Start here",
+      "approvedLighterBluePIcon": true,
+      "benefitsMessageCell": "B5",
+      "demoLinkCell": "B30",
+      "trialLinkCell": "B31"
+    },
+    {
+      "url": "https://www.predictaf.com/templates/predictaf-multifamily-preventive-maintenance-checklist.xlsx",
+      "bytes": 28641,
+      "sha256": "7244c9f16da48f5fee77c0620faea42aa5e6661c68303491d2b209538e2357c4",
+      "liveBytesMatch": true,
+      "openingSheet": "Start here",
+      "approvedLighterBluePIcon": true,
+      "benefitsMessageCell": "B5",
+      "demoLinkCell": "B30",
+      "trialLinkCell": "B31"
+    }
+  ],
+  "savedWorkbooksReopened": true,
+  "embeddedLogoChecked": true,
+  "openingSheetsRenderedAndReviewed": true,
+  "regressionTestsPassed": 14,
+  "hostingChecksPassed": 36,
+  "nativeExcelUI": "Unavailable; prior native app launch stalled"
+}

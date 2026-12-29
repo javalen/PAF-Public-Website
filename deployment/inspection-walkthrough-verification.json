@@ -1,0 +1,87 @@
+{
+  "verifiedAt": "2026-12-29T01:24:00.328Z",
+  "sourceCommit": "45b0edca4d27ed82e85588d08b7cd098718c3da5",
+  "initialRenderDeploy": "dep-dcpgjph5efls73894m6g",
+  "checks": [
+    {
+      "path": "/inspection-to-work-order",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/inspection-to-work-order",
+      "allSixStepsInInitialHtml": true
+    },
+    {
+      "path": "/inspection-to-work-order/",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/inspection-to-work-order",
+      "allSixStepsInInitialHtml": true
+    },
+    {
+      "path": "/resources/inspection-work-orders",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/building-asset-inventory",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/preventive-maintenance-guide",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/cmms-for-property-managers",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/capital-planning-guide",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/",
+      "discoveryLink": true
+    },
+    {
+      "path": "/resources",
+      "discoveryLink": true
+    },
+    {
+      "path": "/hoa-maintenance",
+      "discoveryLink": true
+    },
+    {
+      "path": "/reserve-planning",
+      "discoveryLink": true
+    },
+    {
+      "path": "/multifamily-cmms",
+      "discoveryLink": true
+    },
+    {
+      "path": "/asset-inventory-template",
+      "discoveryLink": true
+    },
+    {
+      "path": "/multifamily-preventive-maintenance-checklist",
+      "discoveryLink": true
+    }
+  ],
+  "sitemapPages": 25,
+  "regressionTestsPassed": 14,
+  "hostingChecksPassed": 36,
+  "browser": {
+    "desktop": true,
+    "sixStagesForward": true,
+    "previousStage": true,
+    "directStageNavigation": true,
+    "firstPreviousDisabled": true,
+    "lastNextDisabled": true,
+    "mobileInnerWidth": 390,
+    "mobileContentWidth": 375,
+    "mobileScrollWidth": 375,
+    "mobileStageFive": true,
+    "faqExpanded": true,
+    "consoleErrors": 0,
+    "demoForm": true,
+    "trialForm": true,
+    "productionFormsSubmitted": false
+  }
+}
