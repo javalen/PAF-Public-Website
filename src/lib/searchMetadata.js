@@ -1,8 +1,10 @@
 import { SITE, resources } from '../data/resources.js';
 import { solutions } from '../data/solutions.js';
+import { inventoryTemplate } from '../data/assetInventory.js';
 import { guideDetails, guideSources, GUIDE_UPDATED_ON } from '../data/guideDetails.js';
 
 export const publicPages = {
+  [inventoryTemplate.path]: { title: inventoryTemplate.title, description: inventoryTemplate.description },
   ...Object.fromEntries(Object.entries(solutions).map(([path, page]) => [path, { title: page.title, description: page.description }])),
   '/': { title: 'Predictaf | Preventive Maintenance & Reserve Intelligence', description: 'Predictaf connects CMMS operations with system-level and facility-level Reserve Studies, helping property teams turn maintenance evidence into clearer capital plans.' },
   '/about': { title: 'About Predictaf | Maintenance Evidence & Reserve Planning', description: 'Learn how Predictaf connects asset maintenance, inspections, and service history to reserve planning, and where people review evidence and approve decisions.' },
@@ -37,6 +39,12 @@ export function getSearchMetadata(pathname) {
     '@type': article ? 'Article' : path === '/resources' ? 'CollectionPage' : path === '/about' ? 'AboutPage' : 'WebPage',
     '@id': url + '#page', url, name: title, description,
     isPartOf: { '@id': SITE + '/#website' },
+    ...(path === inventoryTemplate.path ? { mainEntity: {
+      '@type': 'DigitalDocument', name: 'Building asset inventory template',
+      description: 'Excel workbook with a blank building asset inventory, fictional examples, field definitions, and setup instructions.',
+      encoding: { '@type': 'MediaObject', contentUrl: SITE + inventoryTemplate.download, encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+      publisher: { '@id': SITE + '/#organization' },
+    } } : {}),
     ...(path === '/about' ? { about: { '@id': SITE + '/#organization' } } : {}),
     ...(article ? {
       headline: article.title, mainEntityOfPage: url,
@@ -51,8 +59,8 @@ export function getSearchMetadata(pathname) {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { name: 'Home', item: SITE + '/' },
-      ...(article ? [{ name: 'Resources', item: SITE + '/resources' }] : []),
-      { name: path === '/about' ? 'About' : solutions[path]?.breadcrumbLabel || article?.title || title.replace(' | Predictaf', ''), item: url },
+      ...(article || path === inventoryTemplate.path ? [{ name: 'Resources', item: SITE + '/resources' }] : []),
+      { name: path === '/about' ? 'About' : path === inventoryTemplate.path ? 'Asset inventory template' : solutions[path]?.breadcrumbLabel || article?.title || title.replace(' | Predictaf', ''), item: url },
     ].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
   };
   return { path, url, title, description, noindex, schema, breadcrumbs, ogType: article ? 'article' : 'website' };

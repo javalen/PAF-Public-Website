@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import Resources from './pages/Resources';
 import About from './pages/About';
 import Solution from './pages/Solution';
+import AssetInventoryTemplate from './pages/AssetInventoryTemplate';
 import Pilot from './pages/Pilot';
 import ExploreDemo from './pages/ExploreDemo';
 import Support from './pages/Support';
@@ -25,6 +26,7 @@ export function render(path) {
           <Route path="/hoa-maintenance" element={<Solution />} />
           <Route path="/reserve-planning" element={<Solution />} />
           <Route path="/multifamily-cmms" element={<Solution />} />
+          <Route path="/asset-inventory-template" element={<AssetInventoryTemplate />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/resources/:slug" element={<Resources />} />
           <Route path="/pilot" element={<Pilot />} />

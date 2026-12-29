@@ -32,6 +32,16 @@
   "routes": [
     {
       "type": "rewrite",
+      "source": "/asset-inventory-template",
+      "destination": "/asset-inventory-template/index.html"
+    },
+    {
+      "type": "rewrite",
+      "source": "/asset-inventory-template/",
+      "destination": "/asset-inventory-template/index.html"
+    },
+    {
+      "type": "rewrite",
       "source": "/hoa-maintenance",
       "destination": "/hoa-maintenance/index.html"
     },

@@ -10,6 +10,7 @@ const Resources = lazy(() => import("./pages/Resources"));
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Solution = lazy(() => import("./pages/Solution"));
+const AssetInventoryTemplate = lazy(() => import("./pages/AssetInventoryTemplate"));
 const Register = lazy(() => import("./pages/Register"));
 const Login = lazy(() => import("./pages/Login"));
 const QuickStart = lazy(() => import("./pages/QuickStart"));
@@ -44,6 +45,7 @@ function App() {
       { path: "/hoa-maintenance", element: <Solution /> },
       { path: "/reserve-planning", element: <Solution /> },
       { path: "/multifamily-cmms", element: <Solution /> },
+      { path: "/asset-inventory-template", element: <AssetInventoryTemplate /> },
       { path: "/resources", element: <Resources /> },
       { path: "/resources/:slug", element: <Resources /> },
       { path: "/quickstart", element: <QuickStart /> },

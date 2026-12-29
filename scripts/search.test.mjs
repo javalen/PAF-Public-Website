@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { getSearchMetadata, indexablePaths } from '../src/lib/searchMetadata.js';
 import { resources } from '../src/data/resources.js';
 import { solutions } from '../src/data/solutions.js';
+import { inventoryTemplate, inventoryFields, inventoryFaqs } from '../src/data/assetInventory.js';
 import { guideDetails, guideSources, GUIDE_UPDATED_ON } from '../src/data/guideDetails.js';
 import { escapeHtml, resourceHtml } from '../src/lib/resourceHtml.js';
 import { getAcquisition, trackAiReferral, trackConfirmedConversion } from '../src/lib/aiReferrals.js';
@@ -116,6 +117,33 @@ test('solution pages expose their workflows, guide links and existing conversion
       assert.ok(fs.readFileSync('dist/resources/' + slug + '/index.html', 'utf8').includes('href="' + path + '"'), slug + ' links back');
     }
   }
+});
+
+test('asset inventory template exposes a real download, field guidance and reciprocal guide and conversion links', () => {
+  const html = fs.readFileSync('dist' + inventoryTemplate.path + '/index.html', 'utf8');
+  const download = fs.readFileSync('dist' + inventoryTemplate.download);
+  assert.equal(download.subarray(0, 4).toString('hex'), '504b0304', 'download is an XLSX ZIP rather than an HTML shell');
+  assert.ok(download.equals(fs.readFileSync('public' + inventoryTemplate.download)), 'published workbook matches approved file');
+  assert.ok(html.includes('href="' + inventoryTemplate.download + '" download=""'));
+  assert.ok(!html.includes('<form'), 'download remains ungated');
+  for (const [label, definition] of inventoryFields) {
+    assert.ok(html.includes(escapeHtml(label)), label);
+    assert.ok(html.includes(escapeHtml(definition)), label + ' definition');
+  }
+  for (const [question, answer] of inventoryFaqs) {
+    assert.ok(html.includes(escapeHtml(question)));
+    assert.ok(html.includes(escapeHtml(answer)));
+  }
+  for (const href of ['/explore-demo', '/register', '/reserve-planning']) assert.ok(html.includes('href="' + href + '"'));
+  for (const slug of inventoryTemplate.guides) {
+    assert.ok(html.includes('href="/resources/' + slug + '"'));
+    assert.ok(fs.readFileSync('dist/resources/' + slug + '/index.html', 'utf8').includes('href="' + inventoryTemplate.path + '"'));
+  }
+  for (const p of ['/', '/resources', ...Object.keys(solutions)]) assert.ok(fs.readFileSync('dist' + (p === '/' ? '' : p) + '/index.html', 'utf8').includes('href="' + inventoryTemplate.path + '"'), p + ' discovery');
+  const page = getSearchMetadata(inventoryTemplate.path);
+  assert.equal(page.schema.mainEntity.encoding.contentUrl, 'https://www.predictaf.com' + inventoryTemplate.download);
+  assert.deepEqual(page.breadcrumbs.itemListElement.map(item => item.name), ['Home', 'Resources', 'Asset inventory template']);
+  assert.deepEqual(page, getSearchMetadata(inventoryTemplate.path + '/'));
 });
 
 test('acquisition persists into confirmed conversions without contact data; Bing is not labeled AI', () => {

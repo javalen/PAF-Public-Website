@@ -2,6 +2,7 @@ const pages = {
   '/': 'Home', '/pilot': 'Pilot', '/explore-demo': 'ExploreDemo',
   '/about': 'About', '/hoa-maintenance': 'Solution', '/reserve-planning': 'Solution',
   '/multifamily-cmms': 'Solution',
+  '/asset-inventory-template': 'AssetInventoryTemplate',
   '/support': 'Support', '/quickstart': 'QuickStart', '/privacy': 'Privacy',
   '/careers': 'Careers', '/register': 'Register', '/login': 'Login', '/pages/logos': 'Logos',
 };
