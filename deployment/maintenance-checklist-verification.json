@@ -1,0 +1,105 @@
+{
+  "verifiedAt": "2026-12-29T00:56:10.112Z",
+  "commit": "1e87ee37e631b3af0ead58eb87eb24d2ca2ccbc6",
+  "renderDeploy": "dep-dcpg9cvb9u1s738ehqug",
+  "checks": [
+    {
+      "path": "/multifamily-preventive-maintenance-checklist",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/multifamily-preventive-maintenance-checklist",
+      "structuredDownload": true
+    },
+    {
+      "path": "/multifamily-preventive-maintenance-checklist/",
+      "status": 200,
+      "canonical": "https://www.predictaf.com/multifamily-preventive-maintenance-checklist",
+      "structuredDownload": true
+    },
+    {
+      "path": "/resources/preventive-maintenance-guide",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/apartment-building-maintenance-checklist",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/hvac-maintenance-schedule",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/building-asset-inventory",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/resources/inspection-work-orders",
+      "reciprocalLink": true
+    },
+    {
+      "path": "/",
+      "discoveryLink": true
+    },
+    {
+      "path": "/resources",
+      "discoveryLink": true
+    },
+    {
+      "path": "/hoa-maintenance",
+      "discoveryLink": true
+    },
+    {
+      "path": "/reserve-planning",
+      "discoveryLink": true
+    },
+    {
+      "path": "/multifamily-cmms",
+      "discoveryLink": true
+    },
+    {
+      "path": "/asset-inventory-template",
+      "discoveryLink": true
+    }
+  ],
+  "sitemapPages": 24,
+  "hostingChecksPassed": 35,
+  "localRegressionTestsPassed": 13,
+  "download": {
+    "bytes": 16788,
+    "sha256": "9d9ff736fa2203ccfa43fa6308eee5c12ab9bda47937eb3b8cac8c19547a8501",
+    "liveBytesMatch": true,
+    "browserDownloadMatches": true
+  },
+  "browser": {
+    "desktop": true,
+    "mobileInnerWidth": 390,
+    "mobileClientWidth": 375,
+    "mobileScrollWidth": 375,
+    "previewClientWidth": 325,
+    "previewScrollWidth": 760,
+    "previewKeyboardScrollLeft": 40,
+    "faqExpanded": true,
+    "consoleErrors": 0,
+    "demoForm": true,
+    "trialForm": true,
+    "productionFormsSubmitted": false
+  },
+  "workbook": {
+    "tabs": [
+      "Task register",
+      "Review areas",
+      "Example",
+      "Field guide",
+      "Start here"
+    ],
+    "fields": 21,
+    "blankRows": 10,
+    "reviewAreas": 8,
+    "fictionalExamples": 3,
+    "reopened": true,
+    "tableExtensionInMemory": true,
+    "renderedAllTabs": true,
+    "overdueUpcomingAndCompletedFormatting": true,
+    "exportedXmlChecked": true,
+    "nativeExcelUI": "Not verified: native launch unavailable in prior template work"
+  }
+}
