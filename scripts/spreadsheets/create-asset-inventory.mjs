@@ -6,16 +6,17 @@ import process from 'node:process';
 import assert from 'node:assert/strict';
 import { FileBlob, SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 import { inventoryFields, inventoryExamples, inventoryTemplate } from '../../src/data/assetInventory.js';
+import { brandTemplate, templateBenefits } from './template-branding.mjs';
 
 const repo = process.cwd();
 const outputDir = path.join(repo, 'outputs', '01a2bdc6-2130-77b1-9e6d-7452be8866ae');
 const filename = 'predictaf-building-asset-inventory.xlsx';
 await fs.mkdir(outputDir, { recursive: true });
 const workbook = Workbook.create({ defaultFont: 'Helvetica Neue' });
+const start = workbook.worksheets.add('Start here');
 const inventory = workbook.worksheets.add('Inventory');
 const example = workbook.worksheets.add('Example');
 const fieldGuide = workbook.worksheets.add('Field guide');
-const start = workbook.worksheets.add('Start here');
 const headers = inventoryFields.map(([name]) => name);
 const dateColumns = [8, 9, 11, 16, 17, 21, 22];
 const choices = ['Unknown', 'No issue observed', 'Needs review', 'Out of service'];
@@ -71,15 +72,16 @@ guideTable.showBandedRows = false;
 fieldGuide.freezePanes.freezeRows(1);
 
 start.showGridLines = false;
-start.getRange('A1:C31').format.font = { name: 'Helvetica Neue', size: 10, color: '#10243B' };
-start.getRange('A1:A31').format.columnWidth = 2;
-start.getRange('B1:B31').format.columnWidth = 112;
-start.getRange('C1:C31').format.columnWidth = 2;
-start.getRange('B2').values = [['Predictaf building asset inventory']];
-start.getRange('B2').format.font = { size: 14, bold: true };
-start.getRange('B2').format.rowHeight = 27;
-start.getRange('B2').format.borders = { bottom: { style: 'thin', color: '#CCD8E5' } };
-start.getRange('B3').values = [['Start here']];
+start.getRange('A1:C35').format.font = { name: 'Helvetica Neue', size: 10, color: '#10243B' };
+start.getRange('A1:A35').format.columnWidth = 2;
+start.getRange('B1:B35').format.columnWidth = 112;
+start.getRange('C1:C35').format.columnWidth = 2;
+start.getRange('B6').values = [['Predictaf building asset inventory']];
+start.getRange('B6').format.font = { size: 14, bold: true };
+start.getRange('B6').format.rowHeight = 27;
+start.getRange('B6').format.borders = { bottom: { style: 'thin', color: '#CCD8E5' } };
+start.getRange('B7').values = [['Start here']];
+await brandTemplate(start);
 const instructions = [
   [5, 'Set up your inventory', true],
   [6, 'Save a working copy in your approved shared location. Inventory starts blank. Example contains fictional records only. Field guide defines all 24 columns.'],
@@ -98,7 +100,7 @@ const instructions = [
   [22, 'Bring a few representative assets to a demo or trial. This is a planning template, not a guaranteed import format. Confirm supported imports, field mapping, document permissions, and setup with the team.'],
 ];
 for (const [row, text, heading] of instructions) {
-  const cell = start.getRange(`B${row}`);
+  const cell = start.getRange(`B${row + 4}`);
   cell.values = [[text]];
   cell.format.wrapText = true;
   cell.format.verticalAlignment = 'center';
@@ -106,8 +108,8 @@ for (const [row, text, heading] of instructions) {
   if (heading) {
     cell.format.font.bold = true;
     cell.format.fill = '#EDF3F9';
-    start.getRange(`A${row}`).values = [['x']];
-    start.getRange(`A${row}`).format.font.color = '#CBD5E1';
+    start.getRange(`A${row + 4}`).values = [['x']];
+    start.getRange(`A${row + 4}`).format.font.color = '#CBD5E1';
   }
 }
 const links = [
@@ -117,9 +119,9 @@ const links = [
   [27, 'Start a trial', 'https://www.predictaf.com/register'],
 ];
 for (const [row, label, url] of links) {
-  start.getRange(`B${row}`).formulas = [[`=HYPERLINK("${url}","${label}")`]];
-  start.getRange(`B${row}`).format.font = { color: '#0755AF', underline: 'single' };
-  start.getRange(`B${row}`).format.rowHeight = 21;
+  start.getRange(`B${row + 4}`).formulas = [[`=HYPERLINK("${url}","${label}")`]];
+  start.getRange(`B${row + 4}`).format.font = { color: '#0755AF', underline: 'single' };
+  start.getRange(`B${row + 4}`).format.rowHeight = 21;
 }
 
 workbook.recalculate();
@@ -127,19 +129,20 @@ const target = path.join(outputDir, filename);
 await (await SpreadsheetFile.exportXlsx(workbook)).save(target);
 const saved = await SpreadsheetFile.importXlsx(await FileBlob.load(target));
 assert.equal(saved.worksheets.getSheetCount(), 4);
-assert.deepEqual(Array.from({ length: 4 }, (_, index) => saved.worksheets.getItemAt(index).name), ['Inventory', 'Example', 'Field guide', 'Start here']);
+assert.deepEqual(Array.from({ length: 4 }, (_, index) => saved.worksheets.getItemAt(index).name), ['Start here', 'Inventory', 'Example', 'Field guide']);
 assert.deepEqual(saved.worksheets.getItem('Inventory').getRange('A1:X1').values[0], headers);
 assert.ok(saved.worksheets.getItem('Inventory').getRange('A2:X11').values.flat().every(value => value == null || value === ''));
 assert.equal(saved.worksheets.getItem('Example').getRange('H2').values[0][0], '00001234');
 assert.equal(saved.worksheets.getItem('Field guide').getRange('B25').values[0][0], inventoryFields[23][1]);
-assert.equal(saved.worksheets.getItem('Start here').getRange('B26').formulas[0][0], '=HYPERLINK("https://www.predictaf.com/explore-demo","Explore a demo")');
+assert.equal(saved.worksheets.getItem('Start here').getRange('B30').formulas[0][0], '=HYPERLINK("https://www.predictaf.com/explore-demo","Explore a demo")');
+assert.equal(saved.worksheets.getItem('Start here').getRange('B5').values[0][0], templateBenefits);
 // Exercise table extension in memory without adding records to the deliverable.
 const testTable = saved.worksheets.getItem('Inventory').tables.getItem('BuildingAssets');
 testTable.rows.add(null, [Array.from({ length: 24 }, (_, index) => index === 0 ? 'TEST-011' : null)]);
 assert.equal(testTable.rowCount, 11);
 assert.equal(saved.worksheets.getItem('Inventory').getRange('A12').values[0][0], 'TEST-011');
 console.log((await saved.inspect({ kind: 'match', searchTerm: '#REF!|#DIV/0!|#VALUE!|#NAME\\?|#NUM!|#NULL!|#SPILL!|#CALC!', options: { useRegex: true, maxResults: 10 }, summary: 'Saved workbook error scan', maxChars: 1200 })).ndjson);
-for (const [sheetName, range, name] of [['Inventory', 'A1:F5', 'inventory'], ['Example', 'A1:F4', 'example'], ['Field guide', 'A1:B8', 'fields'], ['Start here', 'A1:C27', 'instructions']]) {
+for (const [sheetName, range, name] of [['Inventory', 'A1:F5', 'inventory'], ['Example', 'A1:F4', 'example'], ['Field guide', 'A1:B8', 'fields'], ['Start here', 'A1:C31', 'instructions']]) {
   const preview = await workbook.render({ sheetName, range, scale: 1.5, format: 'png' });
   await fs.writeFile(path.join(outputDir, name + '-preview.png'), new Uint8Array(await preview.arrayBuffer()));
 }
